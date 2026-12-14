@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work by Subu | Shubhanggam Parajuli</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5ebe1;color:#06185c;font:1rem Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;background:url(wall.webp) center/cover;filter:saturate(.48);opacity:.82;z-index:-1}
+header,main,footer{width:min(88%,1240px);margin:auto}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between}
+header{padding:34px 0}
+nav{gap:clamp(18px,3vw,52px)}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}
+button{border:none;background:none;padding:0}
+nav a,nav button,footer a{font-weight:600;padding:10px 0}
+nav :hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
+.logo{font-weight:900;font-size:1.8rem;letter-spacing:-.065em}
+.gallery{display:grid;grid-template-columns:1.08fr 1fr;gap:4vw;padding:4vw 0 7vw}
+.intro{padding:0 0 4vw}
+.eyebrow{display:flex;align-items:center;gap:14px;font-style:italic;font-size:1.2rem;margin:0}
+.eyebrow:before{content:"";width:44px;height:5px;background:#fa641b}
+h1{font-size:min(10.2vw,145px);letter-spacing:-.085em;line-height:.87;margin: .32em 0 .23em}
+.fields{font-weight:bold;letter-spacing:.13em;text-transform:uppercase;line-height:1.65;font-size:clamp(.875rem,1.2vw,1.1rem)}
+.cta{display:inline-block;background:#79f8c4;padding:17px 28px;border-radius:7px;font-size:1.15rem;font-weight:bold;margin-top:12px;box-shadow:0 3px 9px #0d375014}
+.cta:hover{background:#50e7ae}
+.right{padding-top:4vw;display:grid;gap:4vw;align-content:start}
+.cover{display:block;width:100%;aspect-ratio:1.23;position:relative;overflow:hidden;text-align:left;color:white;background-size:cover;background-position:center;box-shadow:0 20px 25px -10px #35231666,0 3px 6px #35231630;transition:transform .22s}
+@keyframes arrive {
+  from { opacity:0; translate:0 16px }
+  to { opacity:1; translate:0 0 }
+}
+@media(prefers-reduced-motion:no-preference){
+  .arriving {animation:arrive .52s ease-out backwards}
+  .cover:hover,.cover:focus-visible {transform:translateY(-6px)}
+  .cover:active,.cta:active {transform:scale(.98)}
+  .cta {transition:background .2s,transform .2s}
+}
+.cover span{position:absolute;top:8%;left:7%;font-size:min(4.1vw,58px);font-weight:bold;letter-spacing:-.055em;line-height:.98;z-index:1}
+.ledger{background-image:linear-gradient(#201205b8,transparent 60%),url(ledger.webp)}
+.house{background-image:linear-gradient(#19253e99,transparent 65%),url(house.webp)}
+.chart{background:linear-gradient(120deg,#10243d,#124274);aspect-ratio:1.11}
+svg{position:absolute;bottom:0;width:100%;left:0}
+section{border-top:1px solid #06185c70;padding:48px 0}
+h2{font-size:clamp(2rem,4vw,4rem);letter-spacing:-.055em;margin:0 0 24px}
+p{line-height:1.6;max-width:65ch;font-size:1.1rem}
+details{border-top:1px solid #06185c45;padding:20px 0}
+summary{font-size:1.35rem;cursor:pointer;font-weight:bold}
+footer{padding:26px 0;border-top:1px solid}
+dialog{background:#fff9f0;color:inherit;padding:36px;border:0;width:min(92%,560px)}
+dialog::backdrop{background:#08133599}
+dialog h2{font-size:2rem}
+@media(max-width:740px){
+header{display:block;padding:24px 0}
+nav{gap:0;font-size:.9rem;margin-top:12px}
+.gallery{display:flex;flex-direction:column;gap:28px;padding:20px 0 52px}
+h1{font-size:19.9vw}
+.right,.gallery>div{display:contents}
+.intro{order:-2}
+.chart{order:-1}
+.cover span{font-size:8vw}
+footer{font-size:.9rem;flex-wrap:wrap;gap:16px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<header id="top"><a class="logo" href="#top">HireSubu</a>
+<nav><a href="#projects">Projects</a><a href="#accounting">Accounting</a><a href="#skills">Skills</a><button id="resume">Résumé</button></nav></header>
+<main>
+<div class="gallery">
+<div>
+<div class="intro"><p class="eyebrow">Shubhanggam Parajuli</p>
+<h1>Work by<br>Subu</h1>
+<p class="fields">Data analytics / Healthcare /<br> Accounting</p>
+<a class="cta" href="#projects">Explore projects</a></div>
+<a class="cover ledger" href="#reconciliation"><span>Reconciliation</span></a>
+</div>
+<div class="right">
+<a class="cover chart" href="#staffing"><span>Infusion<br>Staffing</span>
+<svg viewBox="0 0 500 284" aria-hidden="true">
+<defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" fill="none" stroke="#91ccff" opacity=".32"/></pattern>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#45bcff"/><stop offset="1" stop-color="#0264c2" stop-opacity="0"/></linearGradient></defs>
+<rect width="500" height="284" fill="url(#grid)"/>
+<path d="M0 222L40 230 85 182 125 186 170 152 208 161 255 114 300 107 342 122 388 84 434 72 500 9V284H0Z" fill="url(#blue)"/>
+<polyline points="0,222 40,230 85,182 125,186 170,152 208,161 255,114 300,107 342,122 388,84 434,72 500,9" fill="none" stroke="white" stroke-width="3"/>
+</svg></a>
+<a class="cover house" href="#valuation"><span>Airbnb<br>Valuation</span></a>
+</div></div>
+<section id="projects"><h2>Selected projects</h2>
+<details id="staffing" open><summary>Infusion staffing</summary><p>How many infusion visits should a clinic plan for next month? At Dana-Farber Cancer Institute, I built a 24-month patient volume forecast to help nursing leaders plan staffing across sites and disease centers.</p></details>
+<details id="reconciliation"><summary>Bank reconciliation</summary><p>During my audit internship, I worked on bank reconciliations. I compared cash records with bank statements and reviewed differences between the two balances.</p></details>
+<details id="valuation"><summary>Airbnb valuation</summary><p>How sensitive is Airbnb’s valuation to changes in bookings? My forecast connects the drivers of earnings to an estimate of company value.</p></details>
+<details><summary>Sales effectiveness dashboard</summary><p>I built a dashboard to compare sales performance across more than 50 territories and highlight differences between regions.</p></details>
+</section>
+<section id="accounting"><h2>Accounting & tax</h2><p>Across H&amp;R Block and VITA, I helped 60+ clients with their taxes. My work included self-employment income, itemized deductions and amended returns. During my audit internship, I tested cash balances and leases.</p></section>
+<section id="skills"><h2>Skills</h2><p><b>Data analysis</b> · Python, SQL, Databricks and Excel</p><p><b>Forecasting</b> · SARIMAX, XGBoost and Random Forest</p><p><b>Accounting</b> · Bank reconciliations, lease testing and tax preparation</p></section>
+</main>
+<footer>Shubhanggam Parajuli <a href="https://github.com/SubuParajuli">GitHub</a> <a href="#top">Back to top</a></footer>
+<dialog aria-labelledby="name"><h2 id="name">Shubhanggam Parajuli</h2><p>Augustana College · B.A. in Data Analytics and Accounting, December 2026</p><p><b>H&amp;R Block</b><br>Tax Intern · 2025–2026</p><p><b>Dana-Farber Cancer Institute</b><br>Healthcare Data Analytics Intern · 2025</p><p><b>Active International Import Export</b><br>Audit Intern · 2024</p><form method="dialog"><button class="cta">Close</button></form></dialog>
+<script>
+document.querySelector('#resume').onclick = () => document.querySelector('dialog').showModal();
+function revealProject(){
+ const project = document.getElementById(location.hash.slice(1));
+ if(project instanceof HTMLDetailsElement) project.open = true;
+}
+window.addEventListener('hashchange',revealProject);
+document.querySelectorAll('.cover').forEach(link => {
+ link.onclick = () => { document.getElementById(link.hash.slice(1)).open = true; };
+});
+revealProject();
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const entrance = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('arriving');
+      entrance.unobserve(entry.target);
+    });
+  }, {threshold:0.08});
+  document.querySelectorAll('.intro, .cover, section').forEach(element => entrance.observe(element));
+}
+</script>
+</html>
