@@ -62,9 +62,36 @@ h1{font-size:19.9vw}
 footer{font-size:.9rem;flex-wrap:wrap;gap:16px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+nav{flex-wrap:wrap;gap:8px clamp(15px,2.5vw,42px)}
+section{scroll-margin-top:16px}
+.split{display:grid;grid-template-columns:1fr 1.6fr;gap:4vw}
+.story p:first-child{margin-top:0}
+.story a,section a,dialog a{text-decoration:underline;text-underline-offset:4px}
+.timeline{border-left:2px solid #06185c55;padding-left:26px}
+.timeline details{position:relative;padding:0 0 26px;border:0}
+.timeline details:before{content:"";position:absolute;left:-34px;top:3px;width:14px;height:14px;background:#06185c;border-radius:50%}
+.timeline details[open]:before{background:#ea6224;box-shadow:0 0 0 5px #ea622425}
+.timeline small{display:block;font:normal 1rem/1.55 Arial;margin-top:6px}
+.timeline summary{line-height:1.25}
+.planner{margin-top:24px;padding:clamp(18px,4vw,42px);background:#0d284a;color:white}
+.planner h3{font-size:1.65rem;margin:0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.controls label{line-height:1.55}
+.controls input{width:100%;accent-color:#79f8c4;display:block;margin:14px 0}
+.planner output{font-size:1.45rem;display:block;color:#79f8c4;font-weight:bold;margin-top:16px}
+.planner button{text-decoration:underline;padding:12px 0}
+#skills li{line-height:1.55;margin-bottom:12px}
+#skills ul{padding-left:18px}
+dialog .cta{text-decoration:none;margin-right:15px}
+footer{flex-wrap:wrap;gap:18px}
+@media(max-width:840px){
+ header{display:block}
+ nav{margin-top:15px;justify-content:flex-start}
+ .split,.controls{grid-template-columns:1fr;gap:12px}
+}
 </style>
 <header id="top"><a class="logo" href="#top">HireSubu</a>
-<nav><a href="#projects">Projects</a><a href="#accounting">Accounting</a><a href="#skills">Skills</a><button id="resume">Résumé</button></nav></header>
+<nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#accounting">Accounting</a><a href="#skills">Skills</a><button id="resume">Résumé</button></nav></header>
 <main>
 <div class="gallery">
 <div>
@@ -85,26 +112,79 @@ footer{font-size:.9rem;flex-wrap:wrap;gap:16px}
 </svg></a>
 <a class="cover house" href="#valuation"><span>Airbnb<br>Valuation</span></a>
 </div></div>
+<section class="split" id="about">
+<div><p class="eyebrow">About me</p><h2>Hi, I’m Subu.</h2></div>
+<div class="story">
+<p>I grew up in Nepal and came to Rock Island, Illinois, to study data analytics and accounting at Augustana College.</p>
+<p>In Boston, I spent a summer working on a question for nursing leaders at Dana-Farber. How many infusion visits should each clinic expect in the months ahead? During tax season, I sat down with clients to work through questions about their income and expenses.</p>
+<p>Both experiences taught me to ask who will use a number and what they need to decide. That’s where I start when I build a forecast or a dashboard.</p>
+<p>Outside work, I follow soccer and experiment with recipes. I also co-founded my college’s baking club.</p>
+<a href="https://linkedin.com/in/shubhanggam-parajuli-047651270">LinkedIn</a>
+</div></section>
 <section id="projects"><h2>Selected projects</h2>
-<details id="staffing" open><summary>Infusion staffing</summary><p>How many infusion visits should a clinic plan for next month? At Dana-Farber Cancer Institute, I built a 24-month patient volume forecast to help nursing leaders plan staffing across sites and disease centers.</p></details>
+<details id="staffing" open><summary>Infusion staffing</summary><p>How many infusion visits should a clinic plan for next month? At Dana-Farber Cancer Institute, I built a 24-month patient volume forecast to help nursing leaders plan staffing across sites and disease centers.</p>
+<form class="planner" id="planner">
+<h3>Plan a clinic day</h3>
+<p>Try a simplified capacity calculation with fictional numbers. Each visit uses one appointment slot.</p>
+<div class="controls">
+<label>Expected visits · <b id="visits-value">90</b><input name="visits" type="range" min="10" max="180" value="90"></label>
+<label>Available slots · <b id="slots-value">80</b><input name="slots" type="range" min="10" max="180" value="80"></label>
+</div>
+<output aria-live="polite">10 visits over capacity</output>
+<button type="reset">Reset example</button>
+</form></details>
 <details id="reconciliation"><summary>Bank reconciliation</summary><p>During my audit internship, I worked on bank reconciliations. I compared cash records with bank statements and reviewed differences between the two balances.</p></details>
 <details id="valuation"><summary>Airbnb valuation</summary><p>How sensitive is Airbnb’s valuation to changes in bookings? My forecast connects the drivers of earnings to an estimate of company value.</p></details>
 <details><summary>Sales effectiveness dashboard</summary><p>I built a dashboard to compare sales performance across more than 50 territories and highlight differences between regions.</p></details>
+
 </section>
+<section id="experience" class="split">
+<h2>Experience</h2>
+<div class="timeline">
+<details open><summary>H&amp;R Block<small>Tax Intern · 2025–2026</small></summary>
+<p>I reviewed documents for clients, followed up on missing information and explained how income and deductions affected their federal and state returns.</p></details>
+<details><summary>Dana-Farber Cancer Institute<small>Healthcare Data Analytics Intern · 2025</small></summary>
+<p>I automated data preparation in Databricks with Python and SQL. I compared SARIMAX and XGBoost forecasts against historical visits, then presented the results to nursing leadership.</p>
+<a href="#staffing">Try the clinic capacity example</a></details>
+
+<details><summary>Active International Import Export<small>Audit Intern · 2024</small></summary>
+<p>I reviewed bank reconciliations, investigated differences in cash balances and assisted with lease testing.</p></details>
+</div></section>
 <section id="accounting"><h2>Accounting & tax</h2><p>Across H&amp;R Block and VITA, I helped 60+ clients with their taxes. My work included self-employment income, itemized deductions and amended returns. During my audit internship, I tested cash balances and leases.</p></section>
-<section id="skills"><h2>Skills</h2><p><b>Data analysis</b> · Python, SQL, Databricks and Excel</p><p><b>Forecasting</b> · SARIMAX, XGBoost and Random Forest</p><p><b>Accounting</b> · Bank reconciliations, lease testing and tax preparation</p></section>
+<section id="skills" class="split"><h2>Skills</h2><div><p><b>Data analysis</b> · Python, SQL, Databricks and Excel</p><p><b>Forecasting</b> · SARIMAX, XGBoost and Random Forest</p><p><b>Accounting</b> · Bank reconciliations, lease testing and tax preparation</p>
+<p><b>Visualization</b> · Tableau and Power BI</p>
+</div></section>
+<section class="split" id="ai-lab"><h2>AI Lab</h2><div class="story"><p><b>Organizing a job search</b></p><p>I set up four scheduled tasks to find openings, prepare outreach drafts, flag conversations that need follow-up and review the day’s progress. I review the drafts before sending them.</p></div></section>
 </main>
 <footer>Shubhanggam Parajuli <a href="https://github.com/SubuParajuli">GitHub</a> <a href="#top">Back to top</a></footer>
 <dialog aria-labelledby="name"><h2 id="name">Shubhanggam Parajuli</h2><p>Augustana College · B.A. in Data Analytics and Accounting, December 2026</p><p><b>H&amp;R Block</b><br>Tax Intern · 2025–2026</p><p><b>Dana-Farber Cancer Institute</b><br>Healthcare Data Analytics Intern · 2025</p><p><b>Active International Import Export</b><br>Audit Intern · 2024</p><form method="dialog"><button class="cta">Close</button></form></dialog>
 <script>
+const planner = document.querySelector('#planner');
+function updateCapacity() {
+  const visits = Number(planner.elements.visits.value);
+  const slots = Number(planner.elements.slots.value);
+  document.querySelector('#visits-value').textContent = visits;
+  document.querySelector('#slots-value').textContent = slots;
+  const difference = visits - slots;
+  let result = 'Exactly at capacity';
+  if (difference > 0) result = difference + (difference === 1 ? ' visit' : ' visits') + ' over capacity';
+  if (difference < 0) result = -difference + (difference === -1 ? ' slot' : ' slots') + ' available';
+  planner.querySelector('output').textContent = result;
+}
+planner.addEventListener('input', updateCapacity);
+planner.addEventListener('reset', () => requestAnimationFrame(updateCapacity));
+updateCapacity();
 document.querySelector('#resume').onclick = () => document.querySelector('dialog').showModal();
 function revealProject(){
  const project = document.getElementById(location.hash.slice(1));
  if(project instanceof HTMLDetailsElement) project.open = true;
 }
 window.addEventListener('hashchange',revealProject);
-document.querySelectorAll('.cover').forEach(link => {
- link.onclick = () => { document.getElementById(link.hash.slice(1)).open = true; };
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+ link.addEventListener('click', () => {
+   const target = document.getElementById(link.hash.slice(1));
+   if (target instanceof HTMLDetailsElement) target.open = true;
+ });
 });
 revealProject();
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
