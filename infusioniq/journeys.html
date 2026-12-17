@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Patient journeys | InfusionIQ · Work by Subu</title><style>
+*{box-sizing:border-box}body{background:#f8f5ed;color:#112f45;max-width:940px;padding:24px 5% 48px;margin:auto;font:16px/1.55 system-ui}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ccc;padding-bottom:16px;font: bold 23px Georgia}em{font-style:normal;color:#167562}
+header span,code{font:12px monospace;letter-spacing:.07em}h1{font:normal clamp(38px,6vw,66px)/1.04 Georgia;letter-spacing:-.045em;margin:32px 0 12px}
+h2{font:normal 28px Georgia;margin-bottom:4px}p{max-width:680px;margin:10px 0 18px}
+section{background:#102e46;padding:22px;color:white;border-radius:16px}section b{font:30px Georgia}
+.bar{height:12px;display:flex;overflow:hidden;border-radius:8px;margin:18px 0 10px}.bar i:first-child{background:#69ccb0;flex:218872}.bar i:nth-child(2){background:#ffad8e;flex:22263}.bar i:last-child{background:#f6d475;flex:14182}
+section small{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}section span:first-child{color:#92e8ce}section span:nth-child(2){color:#ffbea7}section span:last-child{color:#f6d475}
+details{background:#fffefa;border:1px solid #dedcd3;border-radius:14px;margin:10px 0;padding:16px 20px}
+summary{cursor:pointer;font-size:18px;font-weight:600}code{display:inline-block;color:#486279}ol{list-style:none;padding:0 0 0 9px}li{border-left:2px solid #d2e3de;padding:0 0 21px 22px;position:relative;font-size:15px;--accent:#116854}li:last-child{padding-bottom:0;border-color:transparent}
+li:before{content:"";position:absolute;top:5px;left:-7px;background:var(--accent);border-radius:50%;width:12px;height:12px}li small{display:block;color:#526778}strong{color:var(--accent)}.Cancelled{--accent:#885700}.No-show{--accent:#b24227}footer{font-size:14px;margin-top:24px}
+</style><link rel="stylesheet" href="style.css"></head><body class="app"><div class="iqhead"><a class="brand" href="./">Infusion<span>IQ</span></a><span class="synth">SYNTHETIC DATA</span><a href="../#infusioniq">← Work by Subu</a></div><div class="iqmenu" role="navigation" aria-label="InfusionIQ"><a href="./" >Overview</a><a href="clinic.html" >Digital twin</a><a href="reminders.html" >Reminders</a><a href="finance.html" >Finance</a><a href="forecast.html" >Forecasting</a><a href="monitor.html" >Monitoring</a><a href="journeys.html" aria-current="page">Journeys</a><a href="network.html" >Network</a><a href="analysis.html" >Analysis</a><a href="methods.html" >Methods</a></div><select class="iqselect" aria-label="Explore InfusionIQ" onchange="location.href=this.value"><option value="./" >InfusionIQ / Overview</option><option value="clinic.html" >InfusionIQ / Digital twin</option><option value="reminders.html" >InfusionIQ / Reminders</option><option value="finance.html" >InfusionIQ / Finance</option><option value="forecast.html" >InfusionIQ / Forecasting</option><option value="monitor.html" >InfusionIQ / Monitoring</option><option value="journeys.html" selected>InfusionIQ / Journeys</option><option value="network.html" >InfusionIQ / Network</option><option value="analysis.html" >InfusionIQ / Analysis</option><option value="methods.html" >InfusionIQ / Methods</option></select>
+
+<h1>One patient, several bookings</h1>
+<p>A missed appointment can appear twice on a calendar once it’s rebooked. Follow the cycle number to see which bookings belong to the same planned visit.</p>
+<section><b>44,057 patients</b>　 255,317 bookings across five sites
+<div class="bar"><i></i><i></i><i></i></div>
+<small><span>218,872 arrived</span><span>22,263 no-shows</span><span>14,182 cancelled</span></small></section>
+<h2>Follow a journey</h2><p>Open any of five selected examples. The cycle advances only after an arrival. Travel is one way. Arrival timing is relative to the appointment time.</p>
+<details open><summary>A missed visit and a site change <code>IQ016463</code></summary>
+    <p>Hematology · 8 of 8 planned visits attended · 14-day target interval</p>
+    <ol><li class="No-show"><div><b>2025-01-08</b>　Cycle 1 · Attempt 1</div>
+        <strong>No-show</strong><div>Pine Ridge · 12 mi · Standard block</div><small>No workload recorded</small>
+        <small>Booked 2024-12-07 · Prior no-shows 0</small></li><li class="Arrived"><div><b>2025-01-15</b>　Cycle 1 · Attempt 2</div>
+        <strong>Arrived</strong><div>Pine Ridge · 12 mi · Standard block · Rebooked</div><small>11 min early · 174 chair min · 42 nursing min</small>
+        <small>Booked 2025-01-09 · Prior no-shows 1</small></li><li class="Arrived"><div><b>2025-01-29</b>　Cycle 2 · Attempt 1</div>
+        <strong>Arrived</strong><div>Pine Ridge · 12 mi · Standard block</div><small>On time · 177 chair min · 40 nursing min</small>
+        <small>Booked 2025-01-20 · Prior no-shows 1</small></li><li class="Arrived"><div><b>2025-02-12</b>　Cycle 3 · Attempt 1</div>
+        <strong>Arrived</strong><div>Summit · 20 mi · Standard block · Changed site</div><small>6 min early · 164 chair min · 50 nursing min</small>
+        <small>Booked 2025-02-08 · Prior no-shows 1</small></li><li class="Arrived"><div><b>2025-02-26</b>　Cycle 4 · Attempt 1</div>
+        <strong>Arrived</strong><div>Summit · 20 mi · Standard block</div><small>6 min early · 137 chair min · 39 nursing min</small>
+        <small>Booked 2025-02-13 · Prior no-shows 1</small></li><li class="Arrived"><div><b>2025-03-12</b>　Cycle 5 · Attempt 1</div>
+        <strong>Arrived</strong><div>Summit · 20 mi · Standard block</div><small>On time · 132 chair min · 51 nursing min</small>
+        <small>Booked 2025-02-27 · Prior no-shows 1</small></li><li class="Arrived"><div><b>2025-03-26</b>　Cycle 6 · Attempt 1</div>
+        <strong>Arrived</strong><div>Summit · 20 mi · Standard block</div><small>7 min early · 151 chair min · 38 nursing min</small>
+        <small>Booked 2025-03-16 · Prior no-shows 1</small></li><li class="Arrived"><div><b>2025-04-09</b>　Cycle 7 · Attempt 1</div>
+        <strong>Arrived</strong><div>Summit · 20 mi · Standard block</div><small>17 min early · 125 chair min · 49 nursing min</small>
+        <small>Booked 2025-03-29 · Prior no-shows 1</small></li><li class="Arrived"><div><b>2025-04-23</b>　Cycle 8 · Attempt 1</div>
+        <strong>Arrived</strong><div>Summit · 20 mi · Standard block</div><small>On time · 159 chair min · 47 nursing min</small>
+        <small>Booked 2025-04-10 · Prior no-shows 1</small></li></ol></details><details ><summary>Four visits at one site <code>IQ016428</code></summary>
+    <p>Hematology · 4 of 4 planned visits attended · 28-day target interval</p>
+    <ol><li class="Arrived"><div><b>2025-01-07</b>　Cycle 1 · Attempt 1</div>
+        <strong>Arrived</strong><div>Pine Ridge · 14 mi · Standard block</div><small>47 min late · 144 chair min · 51 nursing min</small>
+        <small>Booked 2024-12-22 · Prior no-shows 0</small></li><li class="Arrived"><div><b>2025-02-04</b>　Cycle 2 · Attempt 1</div>
+        <strong>Arrived</strong><div>Pine Ridge · 14 mi · Standard block</div><small>2 min early · 172 chair min · 48 nursing min</small>
+        <small>Booked 2025-01-18 · Prior no-shows 0</small></li><li class="Arrived"><div><b>2025-03-04</b>　Cycle 3 · Attempt 1</div>
+        <strong>Arrived</strong><div>Pine Ridge · 14 mi · Standard block</div><small>8 min late · 164 chair min · 43 nursing min</small>
+        <small>Booked 2025-02-28 · Prior no-shows 0</small></li><li class="Arrived"><div><b>2025-04-01</b>　Cycle 4 · Attempt 1</div>
+        <strong>Arrived</strong><div>Pine Ridge · 14 mi · Standard block</div><small>4 min early · 140 chair min · 44 nursing min</small>
+        <small>Booked 2025-03-18 · Prior no-shows 0</small></li></ol></details><details ><summary>A cancellation and a new date <code>IQ016431</code></summary>
+    <p>Hematology · 3 of 3 planned visits attended · 14-day target interval</p>
+    <ol><li class="Arrived"><div><b>2025-01-07</b>　Cycle 1 · Attempt 1</div>
+        <strong>Arrived</strong><div>Pine Ridge · 18 mi · Standard block</div><small>30 min late · 147 chair min · 50 nursing min</small>
+        <small>Booked 2025-01-04 · Prior no-shows 0</small></li><li class="Arrived"><div><b>2025-01-22</b>　Cycle 2 · Attempt 1</div>
+        <strong>Arrived</strong><div>Pine Ridge · 18 mi · Standard block</div><small>8 min late · 187 chair min · 46 nursing min</small>
+        <small>Booked 2025-01-08 · Prior no-shows 0</small></li><li class="Cancelled"><div><b>2025-02-05</b>　Cycle 3 · Attempt 1</div>
+        <strong>Cancelled</strong><div>Pine Ridge · 18 mi · Standard block</div><small>No workload recorded</small>
+        <small>Booked 2025-01-25 · Prior no-shows 0</small></li><li class="Arrived"><div><b>2025-02-13</b>　Cycle 3 · Attempt 2</div>
+        <strong>Arrived</strong><div>Pine Ridge · 18 mi · Standard block · Rebooked</div><small>7 min late · 151 chair min · 50 nursing min</small>
+        <small>Booked 2025-02-06 · Prior no-shows 0</small></li></ol></details><details ><summary>Two missed visits <code>IQ016479</code></summary>
+    <p>Solid tumor · 4 of 4 planned visits attended · 14-day target interval</p>
+    <ol><li class="Arrived"><div><b>2025-01-08</b>　Cycle 1 · Attempt 1</div>
+        <strong>Arrived</strong><div>Summit · 1 mi · Standard block</div><small>5 min late · 130 chair min · 51 nursing min</small>
+        <small>Booked 2024-12-24 · Prior no-shows 0</small></li><li class="No-show"><div><b>2025-01-22</b>　Cycle 2 · Attempt 1</div>
+        <strong>No-show</strong><div>Summit · 1 mi · Standard block</div><small>No workload recorded</small>
+        <small>Booked 2025-01-09 · Prior no-shows 0</small></li><li class="Arrived"><div><b>2025-01-30</b>　Cycle 2 · Attempt 2</div>
+        <strong>Arrived</strong><div>Summit · 1 mi · Standard block · Rebooked</div><small>4 min early · 154 chair min · 50 nursing min</small>
+        <small>Booked 2025-01-23 · Prior no-shows 1</small></li><li class="No-show"><div><b>2025-02-13</b>　Cycle 3 · Attempt 1</div>
+        <strong>No-show</strong><div>Summit · 1 mi · Standard block</div><small>No workload recorded</small>
+        <small>Booked 2025-01-31 · Prior no-shows 1</small></li><li class="Arrived"><div><b>2025-02-24</b>　Cycle 3 · Attempt 2</div>
+        <strong>Arrived</strong><div>Summit · 1 mi · Standard block · Rebooked</div><small>8 min late · 183 chair min · 43 nursing min</small>
+        <small>Booked 2025-02-14 · Prior no-shows 2</small></li><li class="Arrived"><div><b>2025-03-10</b>　Cycle 4 · Attempt 1</div>
+        <strong>Arrived</strong><div>Summit · 1 mi · Standard block</div><small>5 min early · 146 chair min · 49 nursing min</small>
+        <small>Booked 2025-03-01 · Prior no-shows 2</small></li></ol></details><details ><summary>Still in progress at the cutoff <code>IQ037582</code></summary>
+    <p>Supportive care · 5 of 6 planned visits attended · 28-day target interval</p>
+    <ol><li class="Arrived"><div><b>2026-06-23</b>　Cycle 1 · Attempt 1</div>
+        <strong>Arrived</strong><div>Summit · 10 mi · Standard block</div><small>3 min late · 120 chair min · 41 nursing min</small>
+        <small>Booked 2026-06-11 · Prior no-shows 0</small></li><li class="Arrived"><div><b>2026-07-21</b>　Cycle 2 · Attempt 1</div>
+        <strong>Arrived</strong><div>Summit · 10 mi · Standard block</div><small>8 min late · 137 chair min · 47 nursing min</small>
+        <small>Booked 2026-07-18 · Prior no-shows 0</small></li><li class="No-show"><div><b>2026-08-18</b>　Cycle 3 · Attempt 1</div>
+        <strong>No-show</strong><div>Summit · 10 mi · Standard block</div><small>No workload recorded</small>
+        <small>Booked 2026-07-23 · Prior no-shows 0</small></li><li class="Cancelled"><div><b>2026-08-27</b>　Cycle 3 · Attempt 2</div>
+        <strong>Cancelled</strong><div>Summit · 10 mi · Standard block · Rebooked</div><small>No workload recorded</small>
+        <small>Booked 2026-08-19 · Prior no-shows 1</small></li><li class="Arrived"><div><b>2026-09-07</b>　Cycle 3 · Attempt 3</div>
+        <strong>Arrived</strong><div>Summit · 10 mi · Standard block · Rebooked</div><small>7 min late · 157 chair min · 41 nursing min</small>
+        <small>Booked 2026-08-28 · Prior no-shows 1</small></li><li class="Arrived"><div><b>2026-10-05</b>　Cycle 4 · Attempt 1</div>
+        <strong>Arrived</strong><div>Summit · 10 mi · Standard block</div><small>13 min early · 129 chair min · 40 nursing min</small>
+        <small>Booked 2026-10-02 · Prior no-shows 1</small></li><li class="Arrived"><div><b>2026-11-02</b>　Cycle 5 · Attempt 1</div>
+        <strong>Arrived</strong><div>Summit · 10 mi · Standard block</div><small>9 min early · 187 chair min · 44 nursing min</small>
+        <small>Booked 2026-10-23 · Prior no-shows 1</small></li><li class="No-show"><div><b>2026-11-30</b>　Cycle 6 · Attempt 1</div>
+        <strong>No-show</strong><div>Summit · 10 mi · Standard block</div><small>No workload recorded</small>
+        <small>Booked 2026-11-27 · Prior no-shows 1</small></li></ol></details>
+<footer>December 2023 through November 2026 · Independent simulation by Shubhanggam Parajuli. All sites, people, schedules and outcomes are fictional. A change of site represents a booking at a different center. The last observed booking does not establish whether a patient went on to receive care.</footer>
+<div class="iqfoot"><a href="./">InfusionIQ overview</a><a href="../#infusioniq">Work by Subu ↗</a></div></body></html>

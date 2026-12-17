@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clinic simulation | InfusionIQ · Work by Subu</title><style>
+*{box-sizing:border-box}body{background:#f6f3ed;margin:auto;padding:19px 4% 40px;max-width:1230px;color:#132f45;font:15px/1.45 system-ui}header,.row,nav,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{border-bottom:1px solid #cecac0;font:bold 24px Georgia;padding-bottom:14px}em{color:#137466;font-style:normal}small,label{font:600 12px/1.45 system-ui}h1,h2{font:normal clamp(32px,4.5vw,57px)/1.05 Georgia;letter-spacing:-.04em;margin:21px 0 8px}h2{font-size:25px;margin:0 0 12px}p{max-width:760px;margin:8px 0 16px}
+select,button{background:#fffefa;border:1px solid #c3cecb;color:inherit;border-radius:9px;font:600 14px system-ui;padding:10px;cursor:pointer}button:hover{background:#e0f4e9}select{display:block;margin-top:4px;width:100%}nav{margin-bottom:16px;justify-content:flex-start}nav label{flex:1;min-width:112px}main{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:16px}
+article,aside{background:#fffefa;border:1px solid #dfdcd2;border-radius:18px;padding:19px;min-width:0}.floor{background:#102c40;color:#f6fcfb;border:0}
+#clock{font:normal 30px Georgia;font-variant-numeric:tabular-nums}#flag{color:#a0e9cc}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 8px;color:#c1d5de;font-size:12px}#stats b{display:block;color:#fff;font:600 22px system-ui}
+canvas{display:block;width:100%}#room{background:#183b51;border-radius:12px}#spark{height:50px;margin-top:10px}input{width:100%;accent-color:#76e3c4;margin:0;height:21px;cursor:pointer}
+.actions{margin:12px 0 0;justify-content:flex-start;gap:6px}.actions button,.actions select{background:#1c425a;color:#fff;border-color:#547384;font-size:13px;margin:0;width:auto}#play{background:#89edcb;color:#102c40;min-width:87px}
+#legend{font-size:12px;color:#d3e3e8;margin-top:8px}#wait{font-size:14px;margin:10px 0 0;min-height:40px}
+aside button{display:block;width:100%;text-align:left;margin:6px 0}aside p,details,footer{font-size:14px}#insight{background:#e3f2e9;padding:14px;border-radius:10px}#log{list-style:none;padding:0;font-size:13px}#log li{border-top:1px solid #e4e1db;padding:7px 0}#log time{color:#176c62;font-weight:600;margin-right:8px}article{margin-bottom:16px}aside{margin-bottom:16px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{padding:10px;text-align:right;border-bottom:1px solid #e4e4dc}th:first-child,td:first-child{text-align:left}tr.active{background:#dff4ed}summary{cursor:pointer;font-weight:bold}footer{margin-top:22px}#stats div:first-child b{color:#ffca88}
+@media(max-width:850px){main{display:block}aside{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+@media(max-width:540px){body{padding:12px 3%}article,aside{padding:13px}aside{display:block}nav label{min-width:40%}.actions button,.actions select{font-size:12px;padding:9px 6px}#stats{font-size:11px}#stats b{font-size:19px}#clock{font-size:24px}header small{font-size:10px}}
+</style><link rel="stylesheet" href="style.css"></head><body class="app"><div class="iqhead"><a class="brand" href="./">Infusion<span>IQ</span></a><span class="synth">SYNTHETIC DATA</span><a href="../#infusioniq">← Work by Subu</a></div><div class="iqmenu" role="navigation" aria-label="InfusionIQ"><a href="./" >Overview</a><a href="clinic.html" aria-current="page">Digital twin</a><a href="reminders.html" >Reminders</a><a href="finance.html" >Finance</a><a href="forecast.html" >Forecasting</a><a href="monitor.html" >Monitoring</a><a href="journeys.html" >Journeys</a><a href="network.html" >Network</a><a href="analysis.html" >Analysis</a><a href="methods.html" >Methods</a></div><select class="iqselect" aria-label="Explore InfusionIQ" onchange="location.href=this.value"><option value="./" >InfusionIQ / Overview</option><option value="clinic.html" selected>InfusionIQ / Digital twin</option><option value="reminders.html" >InfusionIQ / Reminders</option><option value="finance.html" >InfusionIQ / Finance</option><option value="forecast.html" >InfusionIQ / Forecasting</option><option value="monitor.html" >InfusionIQ / Monitoring</option><option value="journeys.html" >InfusionIQ / Journeys</option><option value="network.html" >InfusionIQ / Network</option><option value="analysis.html" >InfusionIQ / Analysis</option><option value="methods.html" >InfusionIQ / Methods</option></select>
+
+<h1>A day in the infusion center</h1>
+<p>Watch the queue form. Replay the same day with more chairs or another nurse and see which change helps.</p>
+<nav><label>Clinic<select id="site"></select></label><label>Tuesday<select id="date"></select></label><label>Available chairs<select id="chairs"></select></label><label>Nurses on duty<select id="nurses"></select></label></nav>
+<main><article class="floor">
+<div class="row"><b id="clock"></b><small id="flag"></small></div>
+<div id="stats"><div>Waiting<b id="q"></b></div><div>Chairs in use<b id="used"></b></div><div>Nurses busy<b id="busy"></b></div><div>Finished<b id="done"></b></div></div>
+<canvas id="room" aria-label="Animated waiting room, numbered chairs, patients and assigned nurses"></canvas>
+<div id="legend">🟠 Waiting　 🟢 In chair　 ✚ Nurse present　 •　 Rings show visit progress</div>
+<p id="wait"></p>
+<canvas id="spark" aria-label="Queue length throughout the simulated day"></canvas>
+<input type="range" min="0" step="1" id="seek" aria-label="Time since opening in minutes">
+<div class="row"><small>8:00 AM</small><small id="closing"></small><small id="ending"></small></div>
+<div class="actions"><button id="play">▶ Play</button><button id="restart">Start over</button><button id="peak">Peak queue</button><select id="speed" aria-label="Simulated minutes per second"><option value="2">2 min/s</option><option value="6" selected>6 min/s</option><option value="15">15 min/s</option><option value="40">40 min/s</option></select></div>
+</article>
+<aside><div><h2>Run an experiment</h2><p id="volume"></p><button id="base">Original roster</button><button id="chairPlus">Original + 2 chairs</button><button id="nursePlus">Original + 1 nurse</button><button id="sick">One nurse out</button><p id="insight"></p></div>
+<div><h2>Activity log</h2><ul id="log"></ul></div></aside></main>
+<article><div class="row"><h2>Full-day comparison</h2><button id="export">Download visit log ↓</button></div>
+<p>All scenarios use the same arrivals and workload. Wait starts at check-in. The clinic stays open until everyone finishes.</p>
+<div class="scroll"><table><thead><tr><th>Scenario</th><th>Chairs / nurses</th><th>Avg. wait</th><th>Peak queue</th><th>Unfinished at close</th><th>Past closing</th></tr></thead><tbody id="table"></tbody></table></div></article>
+<details><summary>How the simulation works</summary><p>Phase 2 supplies fictional bookings, arrival offsets, chair minutes and direct nursing minutes for three Tuesdays in October 2026. Clock times were missing, so this demo assigns appointments from 8 AM to roughly 90 minutes before closing, favoring longer visits early. Early arrivals start no sooner than opening. Cancellations and no-shows stay off the floor.</p><p>Each arrival joins one first-come, first-served queue. Starting requires a free chair and nurse. The nurse spends the entire direct-care allotment at the beginning and then becomes available. The chair stays occupied for the full visit. The display animates handoffs over a few simulated minutes. Counters reflect exact event times.</p><p>Beyond closing, resources remain available until the final departure. Extra time measures how long the building stays open, not paid staff overtime. The model omits breaks, turnover, acuity, safety ratios and real scheduling constraints. This is a fictional teaching exercise and cannot guide clinical staffing.</p></details>
+<footer>Shubhanggam Parajuli · InfusionIQ · Independent educational simulation</footer>
+<script>
+const sites={"Summit": {"chairs": 40, "nurses": 16, "hours": 10, "dates": {"2026-10-06": {"booked": 155, "missed": 7, "cancelled": 11, "visits": [[-1, 143, 44], [2, 131, 47], [41, 84, 29], [-13, 284, 91], [32, 322, 68], [-3, 178, 44], [5, 183, 48], [17, 179, 43], [13, 69, 24], [0, 93, 27], [0, 74, 28], [2, 154, 51], [0, 264, 77], [21, 315, 76], [11, 88, 22], [-20, 92, 28], [-14, 166, 50], [-3, 175, 43], [8, 178, 49], [24, 93, 28], [-1, 265, 73], [-10, 274, 78], [-24, 315, 74], [4, 302, 84], [12, 155, 49], [-9, 94, 23], [11, 235, 86], [1, 159, 41], [7, 264, 78], [8, 137, 44], [-5, 282, 75], [-3, 67, 24], [10, 311, 87], [-1, 168, 45], [-12, 220, 81], [-1, 129, 39], [-11, 66, 22], [-10, 79, 21], [17, 270, 69], [11, 242, 76], [-19, 70, 27], [-8, 248, 91], [-4, 180, 38], [2, 63, 24], [-24, 141, 42], [-1, 91, 26], [-5, 91, 22], [5, 175, 40], [11, 265, 74], [-2, 78, 21], [-2, 318, 79], [1, 148, 47], [9, 310, 78], [-12, 164, 42], [-14, 64, 24], [-10, 273, 71], [3, 93, 23], [1, 87, 28], [4, 297, 69], [4, 305, 73], [13, 139, 46], [-7, 273, 78], [-6, 174, 48], [23, 183, 50], [-2, 79, 24], [5, 143, 48], [4, 315, 71], [-1, 242, 76], [-1, 126, 49], [7, 67, 23], [5, 284, 83], [14, 182, 51], [-3, 331, 76], [-12, 72, 23], [-8, 155, 46], [5, 77, 22], [10, 160, 43], [-4, 133, 47], [5, 88, 29], [-2, 286, 80], [15, 69, 23], [23, 168, 39], [5, 336, 82], [0, 124, 43], [-2, 332, 89], [16, 319, 81], [-3, 247, 77], [2, 173, 39], [11, 321, 82], [32, 177, 50], [14, 73, 26], [13, 67, 23], [43, 311, 71], [0, 328, 83], [-1, 238, 75], [9, 90, 27], [5, 169, 42], [4, 65, 24], [56, 71, 29], [-6, 78, 23], [1, 298, 88], [-2, 273, 71], [3, 151, 46], [2, 229, 74], [-2, 62, 25], [0, 185, 40], [42, 66, 28], [2, 72, 24], [48, 304, 76], [-18, 236, 73], [19, 172, 40], [-18, 88, 28], [3, 80, 24], [11, 93, 25], [0, 182, 40], [-2, 322, 77], [-9, 88, 27], [6, 255, 74], [38, 64, 27], [-2, 148, 39], [-10, 294, 87], [5, 82, 21], [1, 228, 78], [-2, 253, 87], [-2, 145, 43], [1, 220, 84], [6, 230, 77], [-10, 61, 22], [-6, 161, 49], [13, 131, 46], [0, 180, 40], [45, 157, 41], [-6, 169, 46], [-4, 65, 23], [3, 73, 26], [-15, 221, 89], [3, 154, 39]]}, "2026-10-13": {"booked": 150, "missed": 6, "cancelled": 9, "visits": [[-6, 77, 25], [7, 90, 22], [-23, 319, 92], [11, 91, 28], [-7, 183, 40], [10, 165, 43], [6, 165, 45], [-3, 135, 38], [17, 70, 27], [-6, 86, 22], [-6, 148, 41], [19, 186, 42], [-3, 144, 49], [8, 167, 49], [0, 125, 48], [31, 76, 26], [2, 121, 45], [0, 262, 81], [51, 71, 22], [-12, 336, 72], [-5, 233, 90], [1, 223, 83], [13, 187, 39], [-5, 264, 91], [-4, 66, 25], [4, 249, 85], [-7, 175, 44], [-10, 160, 43], [4, 65, 28], [-8, 264, 88], [-5, 239, 79], [8, 319, 92], [0, 131, 52], [-2, 324, 72], [3, 78, 27], [24, 297, 85], [-7, 261, 86], [15, 322, 74], [10, 307, 80], [29, 134, 44], [10, 179, 47], [8, 124, 39], [-9, 62, 29], [-5, 318, 80], [-1, 307, 90], [-5, 131, 50], [27, 282, 71], [11, 149, 44], [-3, 322, 82], [13, 149, 39], [-8, 136, 44], [-1, 63, 28], [3, 121, 40], [-2, 178, 44], [6, 176, 50], [4, 235, 79], [-5, 235, 72], [-10, 153, 44], [6, 63, 21], [-10, 225, 86], [-14, 151, 42], [0, 63, 28], [5, 61, 27], [-12, 175, 38], [0, 75, 27], [4, 175, 47], [-21, 141, 40], [-3, 90, 29], [-6, 130, 52], [6, 66, 27], [-5, 64, 26], [5, 125, 49], [-4, 129, 44], [-2, 121, 41], [9, 317, 81], [4, 67, 27], [3, 147, 39], [-13, 170, 43], [36, 269, 81], [-14, 250, 74], [-12, 177, 48], [-3, 122, 49], [-2, 145, 48], [6, 68, 24], [-6, 256, 72], [0, 74, 24], [-4, 74, 25], [-3, 150, 48], [-7, 185, 44], [2, 69, 22], [14, 291, 86], [13, 85, 23], [-8, 335, 75], [-7, 186, 51], [6, 166, 43], [3, 251, 90], [-7, 260, 85], [5, 86, 22], [0, 88, 24], [-7, 148, 45], [43, 162, 44], [-11, 314, 70], [4, 74, 26], [10, 71, 28], [11, 168, 49], [5, 82, 28], [36, 86, 26], [-3, 149, 51], [-2, 174, 44], [4, 230, 86], [-7, 141, 47], [5, 165, 45], [-5, 73, 21], [-7, 229, 80], [-2, 61, 21], [-2, 187, 45], [1, 77, 26], [-3, 82, 29], [-2, 235, 71], [-9, 335, 68], [-12, 124, 41], [-8, 90, 25], [6, 159, 40], [16, 73, 29], [-4, 158, 49], [1, 239, 82], [-8, 321, 91], [-9, 165, 47], [8, 175, 44], [6, 68, 25], [-6, 142, 40], [-5, 172, 46], [-2, 229, 87], [-10, 288, 75], [-2, 64, 27]]}, "2026-10-20": {"booked": 156, "missed": 6, "cancelled": 7, "visits": [[1, 63, 22], [16, 167, 50], [-13, 71, 28], [11, 333, 77], [8, 138, 48], [6, 66, 27], [1, 85, 21], [15, 85, 24], [36, 149, 44], [5, 76, 25], [2, 165, 39], [-1, 288, 71], [12, 282, 76], [12, 77, 23], [-13, 154, 44], [3, 124, 43], [-12, 121, 50], [-6, 312, 84], [11, 90, 22], [0, 261, 90], [1, 177, 50], [-1, 140, 44], [-3, 247, 86], [14, 178, 49], [15, 171, 45], [-7, 69, 23], [-12, 91, 25], [0, 148, 52], [5, 68, 26], [13, 186, 47], [-3, 184, 42], [43, 66, 24], [-6, 76, 22], [-1, 253, 91], [38, 82, 25], [7, 63, 28], [-9, 218, 90], [-9, 152, 42], [51, 62, 25], [3, 227, 76], [-19, 71, 25], [13, 136, 51], [16, 65, 28], [0, 163, 41], [-1, 73, 27], [14, 295, 87], [1, 293, 81], [-9, 313, 69], [-2, 333, 86], [-5, 65, 22], [10, 156, 41], [0, 166, 38], [-6, 129, 50], [-12, 305, 68], [-2, 91, 23], [-4, 219, 69], [-17, 323, 81], [-6, 146, 50], [-12, 147, 43], [-5, 304, 86], [6, 137, 43], [-29, 260, 91], [-8, 169, 49], [7, 324, 91], [-2, 181, 44], [-14, 161, 49], [-3, 171, 40], [5, 134, 44], [0, 153, 51], [0, 122, 38], [1, 328, 92], [-2, 90, 23], [2, 268, 86], [16, 151, 40], [0, 130, 42], [-2, 65, 28], [26, 320, 76], [7, 70, 25], [-16, 336, 76], [-1, 64, 27], [1, 159, 48], [-15, 170, 39], [7, 76, 23], [-7, 83, 26], [-19, 86, 24], [6, 93, 28], [2, 72, 25], [3, 312, 92], [6, 232, 69], [-5, 260, 79], [4, 286, 89], [44, 139, 49], [-17, 151, 44], [1, 184, 41], [5, 149, 51], [-7, 64, 25], [-4, 169, 40], [-7, 89, 23], [-12, 130, 39], [17, 74, 26], [14, 282, 78], [1, 65, 23], [4, 286, 68], [2, 62, 25], [-2, 293, 76], [-3, 61, 28], [-18, 151, 40], [4, 64, 25], [34, 68, 26], [-3, 88, 22], [-4, 70, 23], [4, 241, 74], [-6, 161, 42], [-4, 302, 76], [-11, 132, 41], [-3, 276, 89], [4, 75, 25], [-2, 64, 24], [3, 176, 47], [0, 256, 90], [-7, 80, 26], [31, 77, 23], [0, 154, 48], [-3, 179, 51], [14, 94, 27], [-4, 158, 49], [-7, 327, 82], [0, 127, 40], [1, 120, 45], [-4, 82, 22], [3, 306, 88], [-2, 284, 89], [4, 184, 49], [-15, 252, 89], [6, 281, 82], [37, 298, 80], [-3, 314, 73], [8, 282, 78], [0, 77, 27], [-6, 332, 79], [5, 80, 27], [-1, 84, 26], [-3, 64, 25]]}}}, "Lakeview": {"chairs": 24, "nurses": 10, "hours": 9, "dates": {"2026-10-06": {"booked": 70, "missed": 6, "cancelled": 4, "visits": [[15, 165, 46], [51, 72, 26], [-10, 121, 49], [1, 89, 21], [6, 76, 25], [26, 312, 86], [-3, 121, 45], [8, 68, 22], [20, 70, 22], [-11, 140, 50], [-7, 137, 47], [-15, 294, 89], [-4, 232, 76], [29, 258, 91], [-5, 170, 41], [6, 139, 52], [3, 327, 86], [6, 175, 51], [11, 186, 42], [-9, 158, 47], [42, 77, 27], [-5, 78, 26], [9, 86, 22], [-4, 276, 71], [-7, 178, 42], [-12, 325, 70], [-16, 93, 26], [-12, 183, 51], [4, 121, 52], [29, 89, 23], [6, 332, 81], [13, 88, 27], [-8, 182, 40], [14, 64, 21], [4, 66, 22], [6, 77, 23], [47, 79, 26], [15, 68, 26], [-5, 176, 46], [16, 337, 84], [12, 167, 49], [-13, 77, 22], [-21, 136, 47], [3, 295, 74], [18, 74, 26], [-13, 85, 23], [2, 180, 50], [2, 83, 27], [28, 230, 75], [0, 269, 91], [11, 92, 28], [0, 279, 68], [-1, 89, 24], [-5, 87, 26], [7, 165, 46], [48, 264, 68], [-2, 286, 75], [3, 274, 90], [1, 86, 28], [17, 79, 23]]}, "2026-10-13": {"booked": 66, "missed": 5, "cancelled": 5, "visits": [[-9, 129, 40], [-3, 122, 45], [-19, 240, 73], [2, 167, 42], [-9, 279, 69], [-9, 184, 45], [-3, 182, 47], [-5, 164, 51], [0, 144, 52], [-16, 79, 24], [-12, 74, 25], [-13, 174, 45], [2, 128, 47], [8, 68, 26], [-7, 317, 70], [12, 271, 84], [28, 145, 40], [41, 158, 42], [3, 158, 51], [8, 92, 23], [-3, 144, 48], [1, 133, 49], [19, 151, 38], [14, 125, 48], [-14, 136, 46], [-4, 247, 88], [14, 170, 51], [33, 150, 46], [-11, 132, 44], [-7, 164, 47], [8, 92, 27], [3, 158, 47], [6, 122, 40], [4, 178, 42], [4, 129, 47], [-5, 166, 51], [-3, 78, 24], [3, 91, 28], [1, 64, 22], [-2, 81, 25], [15, 226, 77], [7, 221, 69], [14, 61, 28], [-1, 139, 48], [0, 231, 91], [-1, 91, 26], [24, 66, 25], [-12, 71, 29], [2, 61, 23], [-4, 182, 50], [5, 61, 27], [17, 235, 91], [4, 293, 91], [5, 121, 45], [26, 218, 71], [10, 80, 25]]}, "2026-10-20": {"booked": 71, "missed": 4, "cancelled": 2, "visits": [[-7, 164, 39], [41, 327, 71], [13, 176, 49], [-11, 133, 49], [7, 140, 44], [1, 163, 49], [-9, 61, 29], [-12, 178, 46], [11, 88, 26], [7, 93, 22], [-5, 317, 71], [-5, 263, 84], [-6, 90, 23], [-5, 179, 49], [4, 126, 48], [-1, 148, 40], [7, 270, 72], [-9, 175, 50], [-13, 91, 27], [-3, 65, 23], [-3, 224, 82], [12, 80, 28], [28, 235, 86], [16, 151, 44], [-7, 72, 26], [8, 155, 43], [0, 153, 52], [-4, 174, 45], [-7, 310, 81], [16, 174, 42], [28, 80, 28], [-9, 136, 41], [9, 160, 46], [16, 94, 29], [-4, 157, 46], [18, 165, 42], [11, 323, 73], [-5, 147, 40], [1, 82, 27], [8, 72, 23], [-3, 67, 27], [4, 89, 26], [-2, 183, 44], [1, 80, 24], [43, 173, 41], [-2, 86, 26], [-12, 238, 69], [6, 172, 43], [11, 319, 81], [3, 65, 28], [-5, 65, 28], [6, 282, 78], [8, 91, 26], [17, 91, 26], [-4, 179, 46], [14, 335, 87], [-9, 171, 39], [0, 87, 23], [-7, 135, 43], [-5, 88, 25], [-5, 317, 85], [1, 163, 47], [37, 63, 25], [-8, 71, 22], [-11, 296, 74]]}}}, "Pine Ridge": {"chairs": 20, "nurses": 8, "hours": 9, "dates": {"2026-10-06": {"booked": 80, "missed": 5, "cancelled": 7, "visits": [[-11, 74, 24], [-14, 152, 46], [3, 323, 72], [17, 155, 46], [-7, 292, 86], [-14, 183, 44], [-1, 145, 44], [4, 165, 40], [-10, 187, 43], [-1, 87, 24], [-6, 77, 22], [-5, 251, 78], [-1, 84, 23], [9, 250, 85], [-11, 126, 40], [23, 275, 69], [17, 65, 28], [11, 224, 75], [5, 131, 51], [28, 87, 25], [-1, 127, 50], [3, 178, 49], [-12, 176, 40], [-7, 251, 90], [11, 88, 24], [8, 87, 27], [5, 86, 24], [-2, 180, 43], [0, 158, 40], [-3, 83, 23], [-2, 69, 27], [3, 293, 90], [4, 228, 76], [8, 74, 28], [43, 153, 51], [3, 86, 25], [-2, 181, 46], [-6, 132, 39], [6, 142, 46], [4, 86, 28], [3, 252, 83], [9, 73, 22], [2, 177, 42], [-5, 81, 26], [18, 264, 81], [9, 138, 48], [1, 149, 48], [-8, 186, 44], [-3, 147, 45], [-2, 138, 41], [5, 121, 48], [2, 81, 22], [-14, 272, 90], [13, 327, 89], [-2, 269, 70], [1, 159, 39], [21, 89, 27], [-17, 65, 23], [-13, 282, 68], [-5, 89, 24], [-5, 87, 28], [36, 176, 45], [15, 288, 89], [-8, 164, 49], [5, 71, 26], [9, 67, 24], [5, 92, 22], [1, 333, 88]]}, "2026-10-13": {"booked": 63, "missed": 6, "cancelled": 2, "visits": [[-4, 133, 43], [44, 141, 47], [8, 175, 48], [-1, 125, 47], [0, 126, 40], [4, 126, 39], [11, 80, 29], [18, 305, 79], [33, 80, 27], [7, 262, 72], [0, 337, 88], [3, 319, 90], [6, 122, 51], [-8, 132, 43], [-7, 150, 51], [8, 333, 90], [1, 164, 49], [-7, 221, 71], [-4, 62, 27], [0, 234, 72], [12, 79, 22], [-3, 154, 52], [-8, 151, 48], [15, 162, 40], [-3, 135, 44], [4, 77, 27], [-5, 146, 45], [3, 121, 42], [4, 155, 47], [-4, 258, 86], [-2, 69, 22], [11, 142, 41], [-2, 71, 24], [2, 134, 39], [0, 234, 88], [1, 78, 28], [4, 129, 40], [15, 123, 48], [-22, 263, 73], [42, 175, 42], [17, 75, 22], [26, 71, 23], [-12, 163, 45], [-4, 81, 25], [-11, 141, 43], [3, 148, 46], [-10, 266, 76], [0, 290, 72], [-9, 69, 27], [-3, 296, 76], [0, 85, 27], [-11, 63, 28], [38, 319, 88], [-3, 90, 23], [1, 62, 23]]}, "2026-10-20": {"booked": 71, "missed": 7, "cancelled": 2, "visits": [[12, 132, 40], [-2, 74, 22], [-11, 122, 50], [-8, 234, 78], [17, 169, 42], [0, 128, 39], [2, 223, 77], [15, 336, 72], [15, 133, 46], [4, 295, 73], [26, 220, 70], [-3, 68, 27], [1, 83, 29], [-5, 77, 22], [-2, 151, 43], [0, 221, 79], [2, 291, 71], [-14, 245, 83], [3, 327, 87], [-8, 180, 43], [3, 152, 50], [10, 164, 44], [-2, 186, 39], [-2, 176, 42], [-1, 87, 26], [41, 71, 28], [-4, 294, 90], [-1, 237, 88], [41, 161, 49], [14, 260, 89], [-10, 168, 42], [5, 147, 46], [7, 251, 68], [37, 178, 44], [1, 149, 51], [3, 187, 39], [2, 177, 47], [-9, 87, 27], [0, 291, 81], [4, 135, 38], [-7, 335, 68], [6, 174, 42], [0, 133, 47], [4, 330, 87], [42, 126, 47], [-1, 187, 50], [-1, 184, 48], [-16, 256, 73], [-7, 168, 45], [-10, 147, 46], [5, 127, 40], [-14, 68, 22], [3, 217, 74], [27, 68, 22], [-6, 123, 50], [2, 63, 24], [2, 178, 47], [5, 148, 44], [3, 156, 44], [3, 161, 44], [7, 274, 83], [7, 270, 74]]}}}, "Brookside": {"chairs": 12, "nurses": 5, "hours": 8, "dates": {"2026-10-06": {"booked": 44, "missed": 6, "cancelled": 3, "visits": [[-8, 79, 24], [9, 124, 45], [-8, 168, 48], [11, 309, 68], [-2, 160, 47], [16, 313, 91], [-7, 157, 51], [9, 131, 46], [29, 167, 40], [-6, 166, 49], [-1, 124, 41], [2, 181, 39], [34, 76, 22], [-17, 86, 23], [-5, 332, 73], [-9, 140, 39], [-3, 80, 23], [-5, 160, 41], [6, 179, 46], [0, 82, 25], [8, 305, 74], [-1, 151, 38], [2, 292, 77], [-1, 145, 43], [7, 156, 42], [-4, 69, 26], [-3, 168, 41], [-11, 73, 23], [-3, 143, 45], [4, 151, 50], [-10, 130, 40], [-1, 175, 48], [31, 136, 40], [1, 144, 51], [-1, 170, 39]]}, "2026-10-13": {"booked": 42, "missed": 4, "cancelled": 3, "visits": [[21, 328, 78], [-1, 128, 42], [17, 149, 39], [36, 65, 23], [-2, 128, 41], [4, 141, 41], [-2, 61, 23], [-4, 181, 46], [-4, 171, 45], [0, 126, 40], [3, 137, 47], [-8, 277, 71], [20, 175, 39], [-16, 154, 41], [5, 85, 23], [-9, 254, 90], [8, 61, 24], [-8, 186, 51], [-17, 61, 26], [-6, 164, 47], [-5, 64, 24], [2, 183, 46], [-5, 72, 27], [3, 121, 46], [-2, 167, 39], [0, 70, 27], [5, 164, 40], [14, 177, 46], [4, 317, 85], [27, 71, 26], [4, 164, 42], [12, 121, 41], [-3, 80, 24], [7, 229, 85], [-9, 152, 45]]}, "2026-10-20": {"booked": 43, "missed": 6, "cancelled": 2, "visits": [[18, 163, 45], [3, 158, 44], [5, 90, 27], [4, 89, 23], [-8, 177, 42], [1, 67, 27], [9, 168, 42], [33, 120, 47], [8, 65, 27], [-10, 170, 44], [26, 85, 24], [8, 147, 47], [-12, 166, 39], [19, 129, 40], [4, 122, 50], [-1, 134, 46], [-1, 67, 29], [7, 285, 69], [6, 63, 24], [18, 75, 22], [8, 90, 24], [-6, 153, 40], [-5, 145, 46], [4, 77, 26], [7, 337, 74], [-6, 61, 24], [5, 182, 39], [-4, 140, 51], [10, 334, 68], [0, 138, 50], [2, 148, 44], [-3, 136, 40], [2, 163, 49], [-11, 134, 47], [-11, 84, 26]]}}}, "Meadow": {"chairs": 8, "nurses": 3, "hours": 8, "dates": {"2026-10-06": {"booked": 31, "missed": 3, "cancelled": 0, "visits": [[-8, 70, 28], [-3, 76, 29], [5, 131, 50], [0, 160, 48], [4, 123, 48], [1, 132, 49], [17, 143, 46], [-9, 60, 28], [-8, 175, 42], [2, 238, 72], [-6, 166, 47], [-2, 71, 27], [12, 240, 70], [-12, 297, 85], [-2, 144, 45], [4, 137, 42], [-1, 61, 27], [1, 148, 42], [8, 128, 45], [14, 149, 49], [7, 132, 39], [9, 67, 26], [-7, 82, 26], [16, 245, 77], [-5, 289, 82], [7, 270, 88], [8, 309, 69], [-3, 178, 41]]}, "2026-10-13": {"booked": 27, "missed": 5, "cancelled": 3, "visits": [[-4, 171, 49], [4, 65, 25], [51, 72, 22], [-9, 64, 26], [3, 74, 29], [1, 145, 51], [7, 64, 26], [19, 178, 46], [-2, 146, 43], [15, 145, 39], [-1, 66, 24], [-3, 149, 45], [-6, 152, 40], [8, 73, 26], [17, 166, 44], [1, 144, 44], [13, 69, 25], [-2, 187, 39], [-13, 61, 26]]}, "2026-10-20": {"booked": 18, "missed": 1, "cancelled": 1, "visits": [[2, 227, 74], [33, 244, 82], [-13, 89, 24], [-7, 172, 42], [6, 173, 43], [12, 66, 27], [3, 229, 87], [5, 162, 49], [5, 125, 45], [-2, 91, 28], [-3, 78, 29], [-4, 128, 51], [-4, 138, 47], [-9, 74, 24], [-9, 120, 50], [-3, 144, 38]]}}}}
+// Time is in minutes from 08:00. Every event interval is [start, end).
+function simulate(site,day,chairs,nurses){
+ const close=site.hours*60, chairFree=Array(chairs).fill(0), nurseFree=Array(nurses).fill(0)
+ // Place the longest blocks earlier using a reproducible shuffled order within each band.
+ const visits=day.visits.map(([offset,duration,care],i)=>({
+   id:i+1,offset,duration,care,order:((i*0.61803399)%1)*.76+.24*(1-duration/340)
+ })).sort((a,b)=>a.order-b.order)
+ visits.forEach((v,i)=>{
+   v.scheduled=5*Math.round((close-90)*i/(5*visits.length))
+   v.arrive=Math.max(0,v.scheduled+v.offset)
+ })
+ visits.sort((a,b)=>a.arrive-b.arrive||a.id-b.id)
+ for(const v of visits){
+   const firstChair=Math.min(...chairFree), firstNurse=Math.min(...nurseFree)
+   v.start=Math.max(firstChair,firstNurse,v.arrive)
+   v.chair=chairFree.indexOf(firstChair)
+   v.nurse=nurseFree.indexOf(firstNurse)
+   v.release=v.start+v.care
+   v.end=v.start+v.duration
+   v.wait=v.start-v.arrive
+   chairFree[v.chair]=v.end
+   nurseFree[v.nurse]=v.release
+ }
+ const finish=Math.max(...chairFree)
+ const end=Math.max(close,finish)
+ const queue=Array.from({length:end+1},(_,t)=>visits.filter(v=>v.arrive<=t&&v.start>t).length)
+ const peak=Math.max(...queue)
+ const mean=visits.reduce((s,v)=>s+v.wait,0)/visits.length
+ return {visits,close,finish,end,queue,peak,peakTime:queue.indexOf(peak),mean,
+    atClose:visits.filter(v=>v.end>close).length,extra:Math.max(0,finish-close)}
+}
+if(typeof module!=='undefined')module.exports=simulate
+
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+let plan,t=0,playing=false,last=0,logs=[],countC,countN,day,site
+function clock(m){
+ const n=480+Math.floor(m)
+ return (Math.floor(n/60)%12||12)+':'+String(n%60).padStart(2,'0')+(n%1440<720?' AM':' PM')+(n>=1440?' +'+Math.floor(n/1440)+'d':'')
+}
+function options(id,list){$(id).replaceChildren(...list.map(x=>new Option(x,x)))}
+options('site',Object.keys(sites));$('site').value='Brookside'
+options('date',Object.keys(sites.Brookside.dates))
+function resetSite(){
+ site=sites[$('site').value]
+ for(const key of ['chairs','nurses']){
+   const n=site[key],range=key==='chairs'?5:3
+   options(key,Array.from({length:n+range*2},(_,i)=>i+1).filter(x=>x>=Math.max(2,n-range)&&x<=n+range))
+ }
+ t=45;choose(0,0)
+}
+function choose(c,n){$('chairs').value=site.chairs+c;$('nurses').value=site.nurses+n;run()}
+function stop(){playing=false;put('play',t>=plan.end?'↻ Replay':'▶ Play')}
+function run(){
+ cancelAnimationFrame(frame)
+ day=site.dates[$('date').value]
+ countC=+$('chairs').value;countN=+$('nurses').value
+ plan=simulate(site,day,countC,countN);t=Math.min(t,plan.end);stop()
+ const cases=[['Original',site.chairs,site.nurses],['+2 chairs',site.chairs+2,site.nurses],['+1 nurse',site.chairs,site.nurses+1],['1 nurse out',site.chairs,site.nurses-1]]
+ if(!cases.some(([,c,n])=>c===countC&&n===countN))cases.push(['Custom',countC,countN])
+ let ref
+ $('table').innerHTML=cases.map(([title,c,n])=>{
+  const p=simulate(site,day,c,n)
+  if(!ref) ref=p
+  return '<tr class="'+(c===countC&&n===countN?'active':'')+'"><td>'+title+'</td><td>'+c+' / '+n+'</td><td>'+p.mean.toFixed(1)+' min</td><td>'+p.peak+'</td><td>'+p.atClose+'</td><td>'+p.extra+' min</td></tr>'
+ }).join('')
+ const diff=plan.mean-ref.mean
+ put('insight','Average wait is '+plan.mean.toFixed(1)+' min. '+(Math.abs(diff)<.05?'This matches the original roster.':Math.abs(diff).toFixed(1)+' min '+(diff>0?'longer':'shorter')+' than the original.'))
+ put('volume',day.booked+' bookings · '+day.visits.length+' arrivals · '+day.missed+' no-shows · '+day.cancelled+' cancellations')
+ $('seek').max=plan.end;put('closing','Close '+clock(plan.close));put('ending',clock(plan.end))
+ logs=plan.visits.flatMap(v=>[[v.arrive,'V'+v.id+' checked in'],[v.start,'V'+v.id+' → chair '+(v.chair+1)],[v.release,'Nurse '+(v.nurse+1)+' available'],[v.end,'V'+v.id+' finished']]).sort((a,b)=>a[0]-b[0]).reverse()
+ draw()
+}
+function canvas(id,h){
+ const el=$(id),w=el.clientWidth,k=Math.min(2,devicePixelRatio||1)
+ if(h)el.style.height=h+'px'
+ h=el.clientHeight
+ if(el.width!==Math.round(w*k)||el.height!==Math.round(h*k)){el.width=Math.round(w*k);el.height=Math.round(h*k)}
+ const g=el.getContext('2d');g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h)
+ return [g,w,h]
+}
+function draw(){
+ const time=Math.floor(t),v=plan.visits,queue=v.filter(x=>x.arrive<=t&&t<x.start),active=v.filter(x=>x.start<=t&&t<x.end),bus=active.filter(x=>t<x.release).length
+ put('clock',clock(t));put('q',queue.length);put('used',active.length+' / '+countC);put('busy',bus+' / '+countN);put('done',v.filter(x=>x.end<=t).length)
+ put('flag',t>=plan.finish?'ALL VISITS FINISHED':t>=plan.close?'AFTER HOURS':playing?'● PLAYING':'PAUSED')
+ put('wait',queue.length?'Longest current wait · '+(time-queue[0].arrive)+' min. '+(active.length===countC&&bus===countN?'All chairs and nurses are busy.':active.length===countC?'All chairs are occupied.':'All nurses are busy.'):'No one is waiting. '+(t>=plan.finish?'Final departure at '+clock(plan.finish)+'.':'Next open chair goes to the first person in line.'))
+ $('seek').value=time
+ const events=logs.filter(x=>x[0]<=time).slice(0,5).map(([a,b])=>'<li><time>'+clock(a)+'</time>'+b+'</li>').join('')
+ if($('log').innerHTML!==events)$('log').innerHTML=events
+ const mobile=$('room').clientWidth<500,cols=Math.min(countC,mobile?(countC>25?6:4):(countC>25?8:5)),rows=Math.ceil(countC/cols)
+ const [g,w,h]=canvas('room',Math.max(260,rows*(mobile?49:61)+52))
+ const split=w*.23,cw=(w-split-16)/cols,ch=(h-46)/rows,r=Math.min(23,cw*.37,ch*.34)
+ function circle(x,y,sz,color){g.beginPath();g.arc(x,y,sz,0,Math.PI*2);g.fillStyle=color;g.fill()}
+ function label(txt,x,y,color,size=11){g.font='600 '+size+'px system-ui';g.textAlign='center';g.fillStyle=color;g.fillText(txt,x,y)}
+ function box(x,y,a,b,r,color){g.beginPath();g.roundRect(x,y,a,b,r);g.fillStyle=color;g.fill()}
+ function person(x,y,s,color){
+  box(x-s*.8,y-s*.1,s*1.6,s, s*.42,color)
+  circle(x,y-s*.53,s*.49,'#ffe1bf')
+  circle(x,y-s*.77,s*.38,'#26394d')
+ }
+ const qcols=Math.max(2,Math.floor((split-8)/30)),qmax=qcols*Math.floor((h-70)/32)
+ const qpos=i=>[6+(i%qcols+.5)*(split-12)/qcols,53+Math.floor(i/qcols)*32]
+ const pos=i=>[split+8+(i%cols+.5)*cw,34+(Math.floor(i/cols)+.5)*ch]
+ box(0,0,split,h,12,'#25485d')
+ label('QUEUE',split/2,23,'#ffcd90',10);label('INFUSION CHAIRS',split+(w-split)/2,23,'#c8e1e7',10)
+ queue.slice(0,qmax).forEach((x,i)=>{
+  let [px,py]=qpos(i)
+  if(!reduced&&playing)py+=8*Math.max(0,1-(t-x.arrive)/2)
+  person(px,py,9,'#ffad64')
+ })
+ if(queue.length>qmax)label('+'+(queue.length-qmax),split/2,h-10,'#ffce8c')
+ for(let i=0;i<countC;i++){
+  const [x,y]=pos(i)
+  box(x-r*.7,y-r*.85,r*1.4,r*1.55,r*.3,'#416479')
+  for(let j of [-1,1])box(x+j*r*.68-r*.13,y-r*.24,r*.26,r*.86,3,'#7595a5')
+  label(i+1,x,y+r*.12,'#d8e7ec',Math.min(13,r*.74))
+ }
+ for(const a of active){
+  const [x,y]=pos(a.chair),u=reduced||!playing?1:Math.min(1,(t-a.start)/3),[sx,sy]=qpos(0)
+  g.strokeStyle='#88e6c8';g.lineWidth=2.4;g.beginPath();g.arc(x,y,r,-Math.PI/2,-Math.PI/2+2*Math.PI*(t-a.start)/a.duration);g.stroke()
+  person(sx+(x-sx)*u,sy+(y-sy)*u,r*.73,'#64d7b4')
+  if(t<a.release){circle(x+r*.72,y-r*.7,r*.4,'#fff5df');label('+',x+r*.72,y-r*.7+r*.19,'#0a6258',r*.68)}
+ }
+ if(!reduced&&playing)for(const a of v.filter(x=>x.end<=t&&t<x.end+3)){
+  const [x,y]=pos(a.chair);const u=(t-a.end)/3
+  g.globalAlpha=1-u;person(x+(w-x)*u,y,r*.7,'#64d7b4');g.globalAlpha=1
+ }
+ const [b,bw,bh]=canvas('spark')
+ b.fillStyle='#769cad'
+ for(let i=0;i<plan.end;i++){const height=plan.queue[i]/Math.max(1,plan.peak)*(bh-16);b.fillRect(bw*i/plan.end,bh-height,bw/plan.end+1,height)}
+ b.fillStyle='#ffbf7a';b.fillRect(bw*plan.close/plan.end-1,15,2,bh-15)
+ b.fillStyle='#9cf7d8';b.fillRect(bw*t/plan.end-1,15,2,bh-15)
+ b.fillStyle='#e0eff4';b.font='11px system-ui';b.fillText('Queue  /  peak '+plan.peak+' at '+clock(plan.peakTime),3,11)
+}
+function tick(now){
+ if(!playing)return
+ t=Math.min(plan.end,t+Math.min(100,now-last)*Number($('speed').value)/1000);last=now
+ if(t>=plan.end)stop()
+ draw()
+ if(playing)frame=requestAnimationFrame(tick)
+}
+let frame
+function pause(){cancelAnimationFrame(frame);stop();draw()}
+$('play').onclick=()=>{if(playing)return pause();if(t>=plan.end)t=0;playing=true;put('play','Pause');last=performance.now();frame=requestAnimationFrame(tick)}
+$('seek').oninput=()=>{t=+$('seek').value;pause()}
+$('restart').onclick=()=>{t=0;pause()}
+$('peak').onclick=()=>{t=plan.peakTime;pause()}
+$('site').onchange=$('date').onchange=resetSite
+$('chairs').onchange=$('nurses').onchange=run
+$('base').onclick=()=>choose(0,0)
+$('nursePlus').onclick=()=>choose(0,1)
+$('chairPlus').onclick=()=>choose(2,0)
+$('sick').onclick=()=>choose(0,-1)
+$('export').onclick=()=>{
+ const fields=['id','scheduled','arrive','start','release','end','wait','chair','nurse']
+ const csv=['Visit,Scheduled,Arrived,Started,Nurse_free,Finished,Wait_minutes,Chair,Nurse',...plan.visits.map(v=>fields.map(k=>['chair','nurse'].includes(k)?v[k]+1:['wait','id'].includes(k)?v[k]:clock(v[k])).join(','))].join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=$('site').value+'-'+$('date').value+'-'+countC+'C-'+countN+'N.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+window.addEventListener('resize',draw)
+resetSite()
+
+</script>
+<div class="iqfoot"><a href="./">InfusionIQ overview</a><a href="../#infusioniq">Work by Subu ↗</a></div></body></html>
