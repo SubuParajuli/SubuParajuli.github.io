@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cash Close • Bank reconciliation by Subu</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ec;color:#193b33;margin:auto;max-width:1190px;padding:20px 4% 45px;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #c4cbbf;padding-bottom:16px;font: bold 25px Georgia}small,.label{font:600 11px/1.5 system-ui;letter-spacing:1.1px;text-transform:uppercase}h1,h2,h3{font:normal clamp(33px,4.8vw,56px)/1.05 Georgia;letter-spacing:-.034em;margin:25px 0 8px}h2{font-size:27px;margin:0 0 16px}h3{font-size:21px;margin:18px 0 10px}p{margin:8px 0 16px;max-width:740px}button,select{cursor:pointer;border:1px solid #c6d0c6;background:#fffef8;color:inherit;padding:11px 15px;border-radius:8px;font:600 14px system-ui}button:hover{background:#e8efdf}button:focus-visible{outline:3px solid #d18b34}button.primary,nav button[aria-pressed=true]{background:#183e33;color:white;border-color:#183e33}
+.top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;background:#123c32;color:#faffea;margin:20px 0;border-radius:16px;padding:24px}.top b{font:normal clamp(24px,3.2vw,38px) Georgia;display:block;margin:6px 0}.top small{color:#ccdfca}.top span{font-size:13px;color:#d6e7db}.top div:last-child b{color:#ffce8c}.top.done div:last-child b{color:#b5eac2}nav{justify-content:flex-start;gap:6px;margin:0 0 15px}nav button{padding:10px 13px;background:transparent;border-color:transparent}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:15px}article{min-width:0;border-radius:14px;padding:21px;background:#fffefa;border:1px solid #d7dacd}#list button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:6px;text-align:left;padding:12px;background:transparent;border-color:#e1e4da;font-weight:500}#list button.active{background:#e7efe5;border-color:#4f7962}#list b{white-space:nowrap;font-weight:600}#list span span{display:block;font:12px system-ui;color:#62756a;margin-top:4px}.doc{padding:16px;border-radius:10px;background:#f6f3e9;border-left:3px solid #b08b50;font-size:14px}.doc p:last-child{margin:5px 0 0}.amount{font:bold 18px Georgia}.muted,footer,details{font-size:14px;color:#51665b}#detail h2{margin-top:12px}.entry{font:14px/1.7 monospace;padding:12px 0}.entry div{display:flex;justify-content:space-between;gap:15px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;white-space:nowrap}th,td{padding:10px;border-bottom:1px solid #e1e3d9}th{font-size:12px;color:#51665b}.num{text-align:right}tr.total{font-weight:bold;background:#eef3e7}.badge{background:#ece3ce;color:#75451d;border-radius:30px;padding:6px 12px;font-weight:600;font-size:13px}.complete{background:#d9efda;color:#154532}footer,details{margin-top:18px}summary{font-weight:bold;cursor:pointer}a{color:#195c44}#status{margin:14px 0;font-size:14px}#detail{scroll-margin-top:10px}
+@media(max-width:800px){.split{grid-template-columns:1fr}.top{grid-template-columns:1fr 1fr;gap:12px;padding:16px}.top div:last-child{grid-column:1/-1;border-top:1px solid #638073;padding-top:10px}.top b{font-size:23px}article{padding:15px}nav button{padding:9px;font-size:13px}header small{font-size:10px}}
+article h2{margin-top:9px}.task{display:flex;width:100%;align-items:center;gap:14px;text-align:left;margin-top:8px}.task b{margin-left:auto}.task em{display:block;font:13px system-ui;color:#52665e;margin-top:3px}.dot,.ok{font-size:19px;color:#945915}.ok{color:#177052}.below,.doc{margin:16px 0}.case{padding:18px 0;border-top:1px solid #d3dacf}.case p{margin:12px 0}.aging{display:grid;grid-template-columns:86px 1fr 95px;font-size:13px;align-items:center;margin:8px 0}.aging div{background:#edece3;border-radius:6px;overflow:hidden}.aging i{display:block;height:10px;background:#377663}.aging b{text-align:right}#main{border-bottom:1px solid #c4cbbf;padding-bottom:12px}#tabs button{font-size:13px;padding:8px}#status{padding-top:14px;border-top:1px solid #c4cbbf}button{max-width:100%}#view{min-width:0}@media(max-width:500px){h1{font-size:32px}.top b{font-size:20px}.top{grid-template-columns:repeat(2,minmax(0,1fr))}.aging{grid-template-columns:80px 1fr 85px}}</style>
+<header>Cash Close <small>Shubhanggam Parajuli　 /　 Accounting</small></header>
+<div class="row"><h1>Month-end close</h1><span class="badge" id="badge"></span></div>
+<p>Maple Street Supply Co. · Accounting workpapers · November 30, 2026</p>
+<p class="muted">Interactive case study · Fictional USD records · Decisions last until refresh.</p>
+<nav id="main"></nav><div class="top" id="totals" aria-live="polite"></div>
+<nav id="tabs"></nav><div id="view"></div>
+<div class="row" id="status"><span id="note" role="status"></span><button id="csv">Export workpaper ↓</button><button id="reset">Reset example</button></div>
+<details><summary>How the matching and approval controls work</summary>
+<p>Both sources start with $42,000.00 and no prior outstanding items. Receipts increase cash and payments reduce it. A match requires a unique reference, equal signed amount and dates within three calendar days. A shared deposit reference also permits a group of ledger receipts to match one bank credit. Unique references with different amounts become one investigation. Ambiguous references remain unresolved.</p>
+<p>The demo uses a fixed evidence file. Each exception has a suggested treatment based on the specific documentation, never the amount alone. Accepting a treatment updates only this browser session. Refreshing clears the review. No actual entries are posted. A zero difference alone cannot close the workpaper. All exceptions must be accepted and the proposed journal must balance.</p></details>
+<footer>Independent portfolio project · Synthetic bank and general ledger records · <a href="index.html#reconciliation">Work by Subu ↗</a></footer>
+<script>
+// All values are integer cents. Source rows use day of November, reference, description and signed cash.
+const opening=4200000
+const bank=[
+[2,'RC01','Trade receipt',815000],[3,'CHK410','Rent',-380000],[5,'ACH11','Inventory',-476025],
+[6,'DEP06','Combined deposit',625000],[10,'RC02','Customer payment',96000],[12,'ACH12','Payroll',-897500],
+[16,'RC03','Trade receipt',1142500],[18,'ACH13','Utilities',-64782],[20,'CHK411','Freight',-154000],
+[23,'ACH14','Insurance',-121500],[24,'RC04','Trade receipt',310025],[27,'ACH15','Payroll',-897500],
+[27,'NSF02','Returned receipt',-96000],[30,'FEE11','Service fee',-4500],[30,'INT11','Interest credit',1800]]
+const ledger=[
+[2,'RC01','Trade receipt',815000],[2,'CHK410','Rent',-380000],[5,'ACH11','Inventory',-476025],
+[6,'DEP06','Receipt A',215000],[6,'DEP06','Receipt B',310000],[6,'DEP06','Receipt C',100000],
+[10,'RC02','Customer payment',96000],[12,'ACH12','Payroll',-897500],[16,'RC03','Trade receipt',1142500],
+[18,'ACH13','Utilities',-64782],[19,'CHK411','Freight',-145000],[23,'ACH14','Insurance',-121500],
+[24,'RC04','Trade receipt',310025],[27,'ACH15','Payroll',-897500],[30,'CHK412','Packing supplies',-185000],
+[30,'DEP30','Evening deposit',460000]]
+const evidence={
+ CHK411:['Freight check','Check image and invoice F-771','Both show $1,540.00. The ledger recorded $1,450.00. The payment cleared on November 20.','Increase freight expense and reduce cash by the $90.00 understatement.','Freight expense','Cash'],
+ DEP30:['Deposit in transit','Deposit slip D-30','The cashier deposited $4,600.00 after the cutoff on November 30. The bank credited the full amount on December 1.','Add the deposit to the statement balance. The receipt is already in the ledger.'],
+ CHK412:['Outstanding check','Check register and December statement','The company issued and delivered the check on November 30. It cleared on December 3 for $1,850.00.','Deduct the outstanding payment from the statement balance. The ledger already records it.'],
+ NSF02:['Returned payment','Return advice referencing RC02','The bank reversed the November 10 receipt for insufficient funds. The customer still owes the full $960.00.','Restore the customer receivable and reverse the cash receipt.','Accounts receivable','Cash'],
+ FEE11:['Bank service fee','November service notice','The bank deducted a $45.00 monthly account fee on November 30. No fee appears in the ledger.','Record bank charges and reduce cash.','Bank fees expense','Cash'],
+ INT11:['Interest earned','Interest advice INT11','The bank credited $18.00 on November 30. The ledger has no interest entry for the period.','Increase cash and recognize interest income.','Cash','Interest income']
+}
+const sum=rows=>rows.reduce((s,r)=>s+r[3],0)
+const money=c=>(c<0?'(':'')+Math.abs(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'})+(c<0?')':'')
+const $=id=>document.getElementById(id)
+const experiments=[[{"ref":"ACH11","ids":"B03, L03","nb":1,"nl":1,"bank":-476025,"books":-476025,"gap":0,"smallest":-476025,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH12","ids":"B06, L08","nb":1,"nl":1,"bank":-897500,"books":-897500,"gap":0,"smallest":-897500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH13","ids":"B08, L10","nb":1,"nl":1,"bank":-64782,"books":-64782,"gap":0,"smallest":-64782,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH14","ids":"B10, L12","nb":1,"nl":1,"bank":-121500,"books":-121500,"gap":0,"smallest":-121500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH15","ids":"B12, L14","nb":1,"nl":1,"bank":-897500,"books":-897500,"gap":0,"smallest":-897500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"CHK410","ids":"B02, L02","nb":1,"nl":1,"bank":-380000,"books":-380000,"gap":1,"smallest":-380000,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"CHK411","ids":"B09, L11","nb":1,"nl":1,"bank":-154000,"books":-145000,"gap":1,"smallest":-154000,"receipts":1,"delta":-9000,"reason":"Amount mismatch","clear":false},{"ref":"CHK412","ids":"L15","nb":0,"nl":1,"bank":0,"books":-185000,"gap":0,"smallest":-185000,"receipts":1,"delta":185000,"reason":"Ledger only","clear":false},{"ref":"DEP06","ids":"B04, L04, L05, L06","nb":1,"nl":3,"bank":625000,"books":625000,"gap":0,"smallest":100000,"receipts":3,"delta":0,"reason":"Batch","clear":true},{"ref":"DEP30","ids":"L16","nb":0,"nl":1,"bank":0,"books":460000,"gap":0,"smallest":460000,"receipts":1,"delta":-460000,"reason":"Ledger only","clear":false},{"ref":"FEE11","ids":"B14","nb":1,"nl":0,"bank":-4500,"books":0,"gap":0,"smallest":-4500,"receipts":0,"delta":-4500,"reason":"Bank only","clear":false},{"ref":"INT11","ids":"B15","nb":1,"nl":0,"bank":1800,"books":0,"gap":0,"smallest":1800,"receipts":0,"delta":1800,"reason":"Bank only","clear":false},{"ref":"NSF02","ids":"B13","nb":1,"nl":0,"bank":-96000,"books":0,"gap":0,"smallest":-96000,"receipts":0,"delta":-96000,"reason":"Bank only","clear":false},{"ref":"RC01","ids":"B01, L01","nb":1,"nl":1,"bank":815000,"books":815000,"gap":0,"smallest":815000,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"RC02","ids":"B05, L07","nb":1,"nl":1,"bank":96000,"books":96000,"gap":0,"smallest":96000,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"RC03","ids":"B07, L09","nb":1,"nl":1,"bank":1142500,"books":1142500,"gap":0,"smallest":1142500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"RC04","ids":"B11, L13","nb":1,"nl":1,"bank":310025,"books":310025,"gap":0,"smallest":310025,"receipts":1,"delta":0,"reason":"Exact","clear":true}],[{"ref":"ACH11","ids":"B03, L03","nb":1,"nl":1,"bank":-476025,"books":-476025,"gap":0,"smallest":-476025,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH12","ids":"B06, L08","nb":1,"nl":1,"bank":-897500,"books":-897500,"gap":0,"smallest":-897500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH13","ids":"B08, L10","nb":1,"nl":1,"bank":-64782,"books":-64782,"gap":0,"smallest":-64782,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH14","ids":"B10, L12","nb":1,"nl":1,"bank":-121500,"books":-121500,"gap":0,"smallest":-121500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH15","ids":"B12, L14","nb":1,"nl":1,"bank":-897500,"books":-897500,"gap":0,"smallest":-897500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"CHK410","ids":"B02, L02","nb":1,"nl":1,"bank":-380000,"books":-380000,"gap":1,"smallest":-380000,"receipts":1,"delta":0,"reason":"Date gap","clear":false},{"ref":"CHK411","ids":"B09, L11","nb":1,"nl":1,"bank":-154000,"books":-145000,"gap":1,"smallest":-154000,"receipts":1,"delta":-9000,"reason":"Amount mismatch","clear":false},{"ref":"CHK412","ids":"L15","nb":0,"nl":1,"bank":0,"books":-185000,"gap":0,"smallest":-185000,"receipts":1,"delta":185000,"reason":"Ledger only","clear":false},{"ref":"DEP06","ids":"B04, L04, L05, L06","nb":1,"nl":3,"bank":625000,"books":625000,"gap":0,"smallest":100000,"receipts":3,"delta":0,"reason":"Batch","clear":true},{"ref":"DEP30","ids":"L16","nb":0,"nl":1,"bank":0,"books":460000,"gap":0,"smallest":460000,"receipts":1,"delta":-460000,"reason":"Ledger only","clear":false},{"ref":"FEE11","ids":"B14","nb":1,"nl":0,"bank":-4500,"books":0,"gap":0,"smallest":-4500,"receipts":0,"delta":-4500,"reason":"Bank only","clear":false},{"ref":"INT11","ids":"B15","nb":1,"nl":0,"bank":1800,"books":0,"gap":0,"smallest":1800,"receipts":0,"delta":1800,"reason":"Bank only","clear":false},{"ref":"NSF02","ids":"B13","nb":1,"nl":0,"bank":-96000,"books":0,"gap":0,"smallest":-96000,"receipts":0,"delta":-96000,"reason":"Bank only","clear":false},{"ref":"RC01","ids":"B01, L01","nb":1,"nl":1,"bank":815000,"books":815000,"gap":0,"smallest":815000,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"RC02","ids":"B05, L07","nb":1,"nl":1,"bank":96000,"books":96000,"gap":0,"smallest":96000,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"RC03","ids":"B07, L09","nb":1,"nl":1,"bank":1142500,"books":1142500,"gap":0,"smallest":1142500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"RC04","ids":"B11, L13","nb":1,"nl":1,"bank":310025,"books":310025,"gap":0,"smallest":310025,"receipts":1,"delta":0,"reason":"Exact","clear":true}],[{"ref":"ACH11","ids":"B03, L03","nb":1,"nl":1,"bank":-476025,"books":-476025,"gap":0,"smallest":-476025,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH12","ids":"B06, L08, L14","nb":1,"nl":2,"bank":-897500,"books":-1795000,"gap":15,"smallest":-897500,"receipts":1,"delta":897500,"reason":"Repeated reference","clear":false},{"ref":"ACH13","ids":"B08, L10","nb":1,"nl":1,"bank":-64782,"books":-64782,"gap":0,"smallest":-64782,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH14","ids":"B10, L12","nb":1,"nl":1,"bank":-121500,"books":-121500,"gap":0,"smallest":-121500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH15","ids":"B12","nb":1,"nl":0,"bank":-897500,"books":0,"gap":0,"smallest":-897500,"receipts":0,"delta":-897500,"reason":"Bank only","clear":false},{"ref":"CHK410","ids":"B02, L02","nb":1,"nl":1,"bank":-380000,"books":-380000,"gap":1,"smallest":-380000,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"CHK411","ids":"B09, L11","nb":1,"nl":1,"bank":-154000,"books":-145000,"gap":1,"smallest":-154000,"receipts":1,"delta":-9000,"reason":"Amount mismatch","clear":false},{"ref":"CHK412","ids":"L15","nb":0,"nl":1,"bank":0,"books":-185000,"gap":0,"smallest":-185000,"receipts":1,"delta":185000,"reason":"Ledger only","clear":false},{"ref":"DEP06","ids":"B04, L04, L05, L06","nb":1,"nl":3,"bank":625000,"books":625000,"gap":0,"smallest":100000,"receipts":3,"delta":0,"reason":"Batch","clear":true},{"ref":"DEP30","ids":"L16","nb":0,"nl":1,"bank":0,"books":460000,"gap":0,"smallest":460000,"receipts":1,"delta":-460000,"reason":"Ledger only","clear":false},{"ref":"FEE11","ids":"B14","nb":1,"nl":0,"bank":-4500,"books":0,"gap":0,"smallest":-4500,"receipts":0,"delta":-4500,"reason":"Bank only","clear":false},{"ref":"INT11","ids":"B15","nb":1,"nl":0,"bank":1800,"books":0,"gap":0,"smallest":1800,"receipts":0,"delta":1800,"reason":"Bank only","clear":false},{"ref":"NSF02","ids":"B13","nb":1,"nl":0,"bank":-96000,"books":0,"gap":0,"smallest":-96000,"receipts":0,"delta":-96000,"reason":"Bank only","clear":false},{"ref":"RC01","ids":"B01, L01","nb":1,"nl":1,"bank":815000,"books":815000,"gap":0,"smallest":815000,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"RC02","ids":"B05, L07","nb":1,"nl":1,"bank":96000,"books":96000,"gap":0,"smallest":96000,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"RC03","ids":"B07, L09","nb":1,"nl":1,"bank":1142500,"books":1142500,"gap":0,"smallest":1142500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"RC04","ids":"B11, L13","nb":1,"nl":1,"bank":310025,"books":310025,"gap":0,"smallest":310025,"receipts":1,"delta":0,"reason":"Exact","clear":true}],[{"ref":"ACH11","ids":"B03, L03","nb":1,"nl":1,"bank":-476025,"books":-476025,"gap":0,"smallest":-476025,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH12","ids":"B06, L08","nb":1,"nl":1,"bank":-897500,"books":-897500,"gap":0,"smallest":-897500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH13","ids":"B08, L10","nb":1,"nl":1,"bank":-64782,"books":-64782,"gap":0,"smallest":-64782,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH14","ids":"B10, L12","nb":1,"nl":1,"bank":-121500,"books":-121500,"gap":0,"smallest":-121500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"ACH15","ids":"B12, L14","nb":1,"nl":1,"bank":-897500,"books":-897500,"gap":0,"smallest":-897500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"CHK410","ids":"B02, L02","nb":1,"nl":1,"bank":-380000,"books":-380000,"gap":1,"smallest":-380000,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"CHK411","ids":"B09, L11","nb":1,"nl":1,"bank":-154000,"books":-145000,"gap":1,"smallest":-154000,"receipts":1,"delta":-9000,"reason":"Amount mismatch","clear":false},{"ref":"CHK412","ids":"L15","nb":0,"nl":1,"bank":0,"books":-185000,"gap":0,"smallest":-185000,"receipts":1,"delta":185000,"reason":"Ledger only","clear":false},{"ref":"DEP06","ids":"B04, L04, L05, L06","nb":1,"nl":3,"bank":625000,"books":624999,"gap":0,"smallest":99999,"receipts":3,"delta":1,"reason":"Amount mismatch","clear":false},{"ref":"DEP30","ids":"L16","nb":0,"nl":1,"bank":0,"books":460000,"gap":0,"smallest":460000,"receipts":1,"delta":-460000,"reason":"Ledger only","clear":false},{"ref":"FEE11","ids":"B14","nb":1,"nl":0,"bank":-4500,"books":0,"gap":0,"smallest":-4500,"receipts":0,"delta":-4500,"reason":"Bank only","clear":false},{"ref":"INT11","ids":"B15","nb":1,"nl":0,"bank":1800,"books":0,"gap":0,"smallest":1800,"receipts":0,"delta":1800,"reason":"Bank only","clear":false},{"ref":"NSF02","ids":"B13","nb":1,"nl":0,"bank":-96000,"books":0,"gap":0,"smallest":-96000,"receipts":0,"delta":-96000,"reason":"Bank only","clear":false},{"ref":"RC01","ids":"B01, L01","nb":1,"nl":1,"bank":815000,"books":815000,"gap":0,"smallest":815000,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"RC02","ids":"B05, L07","nb":1,"nl":1,"bank":96000,"books":96000,"gap":0,"smallest":96000,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"RC03","ids":"B07, L09","nb":1,"nl":1,"bank":1142500,"books":1142500,"gap":0,"smallest":1142500,"receipts":1,"delta":0,"reason":"Exact","clear":true},{"ref":"RC04","ids":"B11, L13","nb":1,"nl":1,"bank":310025,"books":310025,"gap":0,"smallest":310025,"receipts":1,"delta":0,"reason":"Exact","clear":true}]]
+const groups=[...new Set([...bank,...ledger].map(r=>r[1]))].map(ref=>{
+ const b=bank.filter(r=>r[1]===ref),l=ledger.filter(r=>r[1]===ref)
+ const pair=b.length===1&&l.length>0&&l.every(r=>Math.abs(r[0]-b[0][0])<=3)
+ const match=experiments[0].find(x=>x.ref===ref).clear
+ const ev=evidence[ref], books=!!ev?.[4]
+ const change=books?sum(b)-sum(l):sum(l)-sum(b)
+ const valid=!!ev&&((pair&&l.length===1)||b.length+l.length===1)&&change!==0
+ return {ref,b,l,match,ev,books,change,valid}
+})
+const issues=groups.filter(g=>!g.match),matched=groups.filter(g=>g.match)
+let active=0,tab=6,scenario=0
+const decisions=new Map(),tabs=['Review exceptions','Matched items','Source records','Reconciliation','Journal entries','Matching lab']
+function calc(){
+ const accepted=issues.filter(g=>decisions.get(g.ref)==='Accepted')
+ const entries=accepted.filter(g=>g.books)
+ const b=opening+sum(bank),l=opening+sum(ledger)
+ const adjusted=(x,books)=>accepted.filter(g=>g.books===books).reduce((s,g)=>s+g.change,x)
+ const ab=adjusted(b,false),al=adjusted(l,true)
+ const journal=entries.flatMap(g=>[[g.ref,g.ev[4],Math.abs(g.change),0],[g.ref,g.ev[5],0,Math.abs(g.change)]])
+ const debit=journal.reduce((s,r)=>s+r[2],0),credit=journal.reduce((s,r)=>s+r[3],0)
+ return {accepted,entries,b,l,ab,al,journal,debit,credit,done:accepted.length===issues.length&&ab===al&&debit===credit}
+}
+const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]==='Total'||r[0]==='Adjusted balance'?'total':'')+'">'+r.map(v=>'<td class="'+(String(v).includes('$')?'num':'')+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const lines=rows=>rows.map(([d,r,n,c])=>['Nov '+d,r,n,money(c)])
+const queue=[{"id":"P03","vendor":"Beacon Paper","invoice":"bp 202","amount":182000,"changed":0,"stage":"Proposed","day":"2026-12-01","key":"BP202","prior":"P01","small_total":182000,"split":false,"score":90},{"id":"P04","vendor":"Northline","invoice":"N-40","amount":295000,"changed":0,"stage":"Proposed","day":"2026-12-01","key":"N40","prior":null,"small_total":540000,"split":true,"score":45},{"id":"P05","vendor":"Northline","invoice":"N-41","amount":245000,"changed":0,"stage":"Proposed","day":"2026-12-01","key":"N41","prior":null,"small_total":540000,"split":true,"score":45},{"id":"P06","vendor":"Vale Transit","invoice":"VT-78","amount":324000,"changed":1,"stage":"Proposed","day":"2026-12-01","key":"VT78","prior":null,"small_total":324000,"split":false,"score":55},{"id":"P07","vendor":"Arrow Tools","invoice":"AT-12","amount":85000,"changed":0,"stage":"Proposed","day":"2026-12-01","key":"AT12","prior":null,"small_total":85000,"split":false,"score":0},{"id":"P08","vendor":"Field Supply","invoice":"FS-14","amount":147500,"changed":0,"stage":"Proposed","day":"2026-12-01","key":"FS14","prior":null,"small_total":147500,"split":false,"score":0}],items=[{"side":"AP","id":"A11","party":"West Mill","due":"2026-11-15","detail":310000,"supported":310000,"late":15,"age":"1\u201330","move":0},{"side":"AP","id":"A12","party":"Orchard","due":"2026-12-10","detail":486000,"supported":486000,"late":0,"age":"Current","move":0},{"side":"AP","id":"A13","party":"Cedar Box","due":"2026-11-26","detail":32000,"supported":32000,"late":4,"age":"1\u201330","move":0},{"side":"AP","id":"A14","party":"Lake Paper","due":"2026-10-18","detail":162000,"supported":162000,"late":43,"age":"31\u201360","move":0},{"side":"AR","id":"R11","party":"Harbor","due":"2026-10-24","detail":176000,"supported":200000,"late":37,"age":"31\u201360","move":24000},{"side":"AR","id":"R12","party":"Summit","due":"2026-12-08","detail":324000,"supported":300000,"late":0,"age":"Current","move":-24000},{"side":"AR","id":"R13","party":"Park View","due":"2026-11-10","detail":96000,"supported":96000,"late":20,"age":"1\u201330","move":0},{"side":"AR","id":"R14","party":"Fairway","due":"2026-12-19","detail":415000,"supported":415000,"late":0,"age":"Current","move":0}],paid=[{"id":"P01","vendor":"Beacon Paper","invoice":"BP-202","amount":182000,"changed":0,"stage":"Paid","day":"2026-11-12","key":"BP202"},{"id":"P02","vendor":"Arrow Tools","invoice":"AT-11","amount":85000,"changed":0,"stage":"Paid","day":"2026-11-19","key":"AT11"}];
+// The Python notebook supplies the underlying review queue and invoices.
+const flags=queue.filter(x=>x.score), logs=[], actions=new Set()
+let signed=false
+const pages=[[6,'Close overview'],[7,'Payment risk'],[8,'AP & AR'],[0,'Bank & journals'],[9,'Audit trail']]
+const actionNames={A13:'Record omitted invoice',MOVE:'Correct allocation',...Object.fromEntries(flags.map(x=>[x.id,x.prior?'Block duplicate':'Hold for verification']))}
+const sumBy=(rows,key)=>rows.reduce((s,x)=>s+x[key],0)
+const label=x=>x.prior?'Paid invoice repeated':x.split?'Possible split':'Bank change'
+const now=()=>new Date().toLocaleString('en-US',{timeZone:'America/Chicago',timeZoneName:'short'})
+function log(ref,event){
+ if(signed){signed=false;logs.push([now(),'Close','Sign-off withdrawn after change'])}
+ logs.push([now(),ref,event])
+}
+function state(a){
+ const ap=958000+(actions.has('A13')?32000:0),ar=915000+(decisions.get('NSF02')==='Accepted'?96000:0)
+ const held=flags.filter(x=>actions.has(x.id)), left=flags.filter(x=>!actions.has(x.id))
+ const invoices=items.map(x=>({...x,balance:actions.has('MOVE')?x.supported:x.detail}))
+ const subs=['AP','AR'].map((side,i)=>{
+   const part=invoices.filter(x=>x.side===side),gl=i?ar:ap,total=sumBy(part,'balance')
+   return {side,gl,total,gap:total-gl,part,age:['Current','1–30','31–60','61+'].map(t=>sumBy(part.filter(x=>x.age===t),'balance'))}
+ })
+ const journal=[...a.journal,...(actions.has('A13')?[['A13','Packing supplies expense',32000,0],['A13','Accounts payable',0,32000]]:[])]
+ const debit=journal.reduce((n,r)=>n+r[2],0),credit=journal.reduce((n,r)=>n+r[3],0)
+ const checks=[['Bank reconciliation',a.done,0,a.accepted.length+' / 6 accepted'],['Payment review',!left.length,7,held.length+' / 4 secured'],['Payables',!subs[0].gap,8,money(subs[0].gap)+' gap'],['Receivables',!subs[1].gap&&actions.has('MOVE'),8,subs[1].gap?'Return pending':!actions.has('MOVE')?'Allocation pending':'Confirmed'],['Journal balance',a.done&&actions.has('A13')&&debit===credit,4,journal.length/2+' / 5 entries']]
+ return {held,left,subs,journal,debit,credit,checks,ready:checks.every(r=>r[1]),count:checks.filter(r=>r[1]).length}
+}
+const jump=(n,name)=>'<button data-tab="'+n+'">'+name+' →</button>'
+const act=k=>'<button data-action="'+k+'" class="'+(actions.has(k)?'':'primary')+'">'+(actions.has(k)?'Undo · '+k:actionNames[k])+'</button>'
+const cards=arr=>arr.map(([l,n,sub])=>'<div><small>'+l+'</small><b>'+n+'</b><span>'+sub+'</span></div>').join('')
+function overview(a,s){
+ const next=s.checks.find(x=>!x[1])
+ return `<div class="split"><article><small>November close</small><h2>Control checklist</h2>
+ ${s.checks.map(([name,ok,n,hint])=>`<button class="task" data-tab="${n}"><span class="${ok?'ok':'dot'}">${ok?'✓':'○'}</span><span>${name}<em>${hint}</em></span><b>→</b></button>`).join('')}
+ </article><article><small>Cash bridge　 /　 USD</small><h2>From ledger to adjusted cash</h2>
+ ${table(['Item','Decision','Change'],issues.filter(x=>x.books).map(x=>[x.ev[0],decisions.get(x.ref)||'Pending',money(x.change)]))}
+ <div class="doc"><b>${money(a.l)} → ${money(a.al)}</b><p>Only accepted book entries change this total. The outstanding check and deposit in transit adjust the bank side.</p></div>
+ <h3>${next?'Next review · '+next[0]:signed?'Simulation signed off':'Ready for sign-off'}</h3>
+ ${next?jump(next[2],'Open workpaper'):jump(9,'Review audit trail')}</article></div>
+ <article class="below"><small>Portfolio walkthrough</small><h2>Can a balanced account hide an error?</h2><p>In AP & AR, compare Harbor and Summit with their remittance records. Then look for a proposed payment that repeats an invoice with different punctuation.</p>${jump(8,'Trace the receipt')} ${jump(7,'Check the payment run')}</article>`
+}
+function risk(s){
+ return '<article><small>December 1　 /　 Proposed payments</small><h2>Review before release</h2><p>These requests are outside November cash. The score sets review priority on a 100-point scale. A flag alone does not establish fraud. No payment can be released here.</p>'+
+ [...flags].sort((a,b)=>b.score-a.score).map(x=>`<div class="case"><div class="row"><b>${x.id} · ${x.vendor} / ${x.invoice}</b><strong>${money(x.amount)}</strong></div><p><span class="badge">${x.score} pts</span>　${label(x)} · ${x.prior?'Paid record '+x.prior+' dated Nov 12 lists BP-202 for the same amount. Both invoice numbers normalize to BP202. Verify the source invoice.':x.split?'P04 and P05 total '+money(x.small_total)+' for this vendor on one day. Each falls below the $5,000 approval limit. Request joint approval.':'Bank details changed recently. Confirm independently using a previously verified contact.'}</p><div class="row">${act(x.id)} <b>${actions.has(x.id)?x.prior?'Blocked':'On hold':'Awaiting review'}</b></div></div>`).join('')+
+ '<h3>All six requests</h3>'+table(['ID','Vendor','Invoice','Amount','Score'],queue.map(x=>[x.id,x.vendor,x.invoice,money(x.amount),x.score]))+'<h3>Paid comparison records</h3>'+table(['ID','Vendor','Invoice','Date','Amount'],paid.map(x=>[x.id,x.vendor,x.invoice,x.day,money(x.amount)]))+'<p>Weights · Paid invoice 90, bank change 55, potential split 45. The same amount on a different invoice earns no points by itself.</p></article>'
+}
+function accounts(s){
+ return s.subs.map(({side,gl,total,gap,part,age},i)=>`<article class="below"><div class="row"><small>${i?'Accounts receivable · debit':'Accounts payable · credit'}</small><span class="badge">${money(gap)} detail less GL</span></div><h2>${money(total)} detail / ${money(gl)} control</h2>
+ ${table(['ID','Account','Due','Days late','Open','Supported','Difference'],part.map(x=>[x.id,x.party,x.due,x.late,money(x.balance),money(x.supported),money(x.balance-x.supported)]))}
+ <h3>Aging · November 30</h3>${['Current','1–30 days','31–60 days','61+ days'].map((v,j)=>`<div class="aging"><span>${v}</span><div><i style="width:${100*age[j]/total}%"></i></div><b>${money(age[j])}</b></div>`).join('')}
+ ${i?`<div class="doc">Return notice NSF02 · Park View already owes $960 in the detail. Accept the cash reversal once to restore the GL receivable. ${decisions.get('NSF02')==='Accepted'?'Included in journal.':'<button data-issue="'+issues.findIndex(x=>x.ref==='NSF02')+'">Review NSF02 →</button>'}</div>
+ <div class="doc">Remittance RM-24 · Summit paid $240. Harbor received the credit in error. Increase Harbor’s balance and reduce Summit’s by the same amount. The total stays unchanged. No GL entry.</div>${act('MOVE')}`:`<div class="doc">Cedar Box · Receiving report GR-13 and invoice A13 confirm $320 of packing supplies used in November. The supplier detail includes the invoice. The GL omitted it. Debit packing supplies expense and credit accounts payable.</div>${act('A13')}`}
+ </article>`).join('')
+}
+function audit(s){
+ return `<article><small>Session history　 /　 Central time</small><h2>${signed?'Simulated sign-off recorded':s.ready?'Ready for simulated sign-off':'Sign-off blocked'}</h2>
+ <p>${s.ready?'The checklist is complete. Held payments remain on hold. Any change to a decision cancels sign-off.':'Complete the open checks before signing. A zero bank difference alone cannot finish the close.'}</p>
+ ${s.ready&&!signed?'<button id="sign" class="primary">Simulate sign-off</button>':jump(6,'View checklist')}
+ <p class="muted">This single-user demo records decisions and reversals in memory. Export before refreshing. Reset keeps the history until refresh. There is no authenticated approval or permanent audit storage.</p>
+ ${table(['Central time','Reference','Action'],[...logs].reverse())}</article>`
+}
+
+function draw(){
+ const a=calc(),g=issues[active],pending=issues.length-a.accepted.length
+ $('totals').className='top'+(a.done?' done':'')
+ $('totals').innerHTML='<div><small>Adjusted bank</small><b>'+money(a.ab)+'</b><span>Statement '+money(a.b)+'</span></div><div><small>Adjusted books</small><b>'+money(a.al)+'</b><span>Ledger '+money(a.l)+'</span></div><div><small>Remaining difference</small><b>'+money(Math.abs(a.ab-a.al))+'</b><span>'+(a.ab===a.al?'Balances agree':a.ab>a.al?'Bank is higher':'Books are higher')+'</span></div>'
+ $('badge').textContent=a.done?'✓ Reconciled':pending+' open items'
+ $('badge').className='badge'+(a.done?' complete':'')
+ $('tabs').innerHTML=tabs.map((v,i)=>'<button aria-pressed="'+(tab===i)+'" data-tab="'+i+'">'+v+'</button>').join('')
+ $('note').textContent=matched.length+' groups matched · '+a.accepted.length+' of '+issues.length+' accepted · '+a.entries.length+' proposed entries'
+ const s=state(a),cash=tab<6
+ $('main').innerHTML=pages.map(([n,v])=>'<button data-tab="'+n+'" aria-pressed="'+(n===0?cash:n===tab)+'">'+v+'</button>').join('')
+ $('tabs').style.display=cash?'flex':'none'
+ $('badge').textContent=signed?'Signed · demo':s.ready?'Ready for review':s.count+' / 5 checks complete'
+ $('badge').className='badge'+(s.ready?' complete':'')
+ $('note').textContent='Session · '+logs.length+' events · '+s.journal.length/2+' proposed entries'
+ if(!cash){
+ $('totals').className='top'+(s.ready?' done':'')
+ $('totals').innerHTML=cards(tab===7?[['Flagged value',money(sumBy(flags,'amount')),'4 of 6 requests'],['Blocked or held',money(sumBy(s.held,'amount')),s.held.length+' decisions'],['Still to review',money(sumBy(s.left,'amount')),s.left.length+' requests']]:tab===8?[['AP gap',money(s.subs[0].gap),'Detail less control'],['AR gap',money(s.subs[1].gap),'Detail less control'],['Allocation errors',actions.has('MOVE')?0:2,'Customer balances']]:[['Cash difference',money(Math.abs(a.ab-a.al)),pending+' open cash items'],['Payments to review',money(sumBy(s.left,'amount')),s.left.length+' of 4 flagged requests'],['Close progress',s.count*20+'%',s.count+' of 5 checks complete']])
+ $('view').innerHTML=tab===6?overview(a,s):tab===7?risk(s):tab===8?accounts(s):audit(s)
+ return
+ }
+ let view=''
+ if(tab===5){
+ const results=experiments[scenario], cleared=results.filter(x=>x.clear)
+ const labels=['November close','Same day only','Reused payroll ID','One cent short']
+ const story=[
+ ['Which items can we clear?','The $6,250 deposit combines three receipts. Both payroll payments are $8,975, but each has its own reference. The freight check needs review because its amounts differ.'],
+ ['One more check needs review','Rent check CHK410 was recorded November 2 and cleared November 3. A same-day rule holds it even though both amounts and references agree.'],
+ ['Cash still agrees on payroll. The references do not.','Change the second ledger payment from ACH15 to ACH12. Both $8,975 payments now need review. A total alone would miss the error.'],
+ ['A penny blocks the entire batch','Reduce receipt C from $1,000 to $999.99. The three ledger receipts now total $6,249.99 against a $6,250 bank deposit. Investigate before posting.']
+ ][scenario]
+ const diff=x=>x.reason!==experiments[0].find(y=>y.ref===x.ref).reason
+ view='<article><small>PYTHON + SQLITE　 /　 CONTROL TESTS</small><h2>'+story[0]+'</h2><nav>'+labels.map((s,i)=>'<button data-run="'+i+'" aria-pressed="'+(i===scenario)+'">'+s+'</button>').join('')+'</nav><p>'+story[1]+'</p><p><b>'+cleared.length+' groups matched　 ·　'+(results.length-cleared.length)+' to review　 ·　'+cleared.reduce((a,x)=>a+x.nb+x.nl,0)+' of 31 lines cleared</b></p><p class="muted">Saved notebook results. Changes appear first in bold. The balances above and the exported workpaper always use the November close.</p>'+table(['Reference','Decision','Bank','Ledger','Source IDs'],[...results].sort((a,b)=>diff(b)-diff(a)||a.clear-b.clear).map(x=>[diff(x)?'<b>Δ '+x.ref+'</b>':x.ref,x.reason,x.nb?money(x.bank):'—',x.nl?money(x.books):'—',x.ids]))+'<p>B = bank line, L = ledger line. Select Review exceptions to complete the November close.</p></article>'
+ }else if(tab===0){
+ const ev=g.ev
+ view='<div class="split"><article><h2>Items to resolve</h2><div id="list">'+issues.map((q,i)=>'<button data-issue="'+i+'" class="'+(i===active?'active':'')+'"><span>'+q.ev[0]+'<span>'+q.ref+' · '+(decisions.get(q.ref)||'Pending')+'</span></span><b>'+money(Math.abs(q.change))+'</b></button>').join('')+'</div></article><article id="detail"><small>'+g.ref+'　/　'+(decisions.get(g.ref)||'Pending')+'</small><h2>'+ev[0]+'</h2>'+table(['Source','Date','Cash amount'],[['Bank',g.b.length?'Nov '+g.b[0][0]:'—',g.b.length?money(sum(g.b)):'—'],['Ledger',g.l.length?'Nov '+g.l[0][0]:'—',g.l.length?money(sum(g.l)):'—']])+'<p class="doc"><b>'+ev[1]+'</b><br>'+ev[2]+'</p><h3>Suggested treatment</h3>'+ev[3]+'<div class="entry">'+(g.books?'<div>Dr '+ev[4]+'<b>'+money(Math.abs(g.change))+'</b></div><div>Cr '+ev[5]+'<b>'+money(Math.abs(g.change))+'</b></div>':'Bank timing difference · No journal entry')+'</div><div class="row">'+(decisions.has(g.ref)?'<button id="undo">Undo decision</button>':'<button id="hold">Flag for review</button>')+'<button class="primary" id="accept">'+(decisions.get(g.ref)==='Accepted'?'Next item':'Accept treatment →')+'</button></div></article></div>'
+ }else if(tab===1){
+ view='<article><h2>Matched items</h2><p>Two payroll payments have the same amount. Their references distinguish them. Expand the deposit below to trace the three receipts.</p>'+table(['Reference','Bank','Books','Match'],matched.map(q=>[q.ref,money(sum(q.b)),money(sum(q.l)),q.l.length===1?'Exact':'1 to '+q.l.length]))+'<details><summary>Trace DEP06 · $6,250.00</summary>'+table(['Date','Reference','Receipt','Amount'],lines(ledger.filter(r=>r[1]==='DEP06')))+'</details></article>'
+ }else if(tab===2){
+ view='<div class="split">'+[bank,ledger].map((rows,i)=>'<article><h2>'+(i?'General ledger':'Bank statement')+'</h2>'+table(['Date','Ref','Description','Amount'],[['Nov 1','','Opening',money(opening)],...lines(rows),['Total','','Closing',money(opening+sum(rows))]])+'</article>').join('')+'</div>'
+ }else if(tab===3){
+ view='<div class="split">'+[false,true].map(books=>'<article><h2>'+(books?'Book reconciliation':'Bank reconciliation')+'</h2>'+table(['Item','Amount'],[[books?'Ledger balance':'Statement balance',money(books?a.l:a.b)],...a.accepted.filter(q=>q.books===books).map(q=>[q.ev[0],money(q.change)]),['Adjusted balance',money(books?a.al:a.ab)]])+'</article>').join('')+'</div><p>'+(a.done?'Balances agree. Review the proposed entries and the remaining close checks.':'Only accepted items appear here. Resolve the remaining exceptions before sign-off.')+'</p>'
+ }else{
+ view='<article><h2>Proposed entries · November 30</h2><p>Accepted cash and AP adjustments appear here. Bank timing differences need no posting.</p>'+table(['Ref','Account','Debit','Credit'],[...s.journal.map(([ref,acc,d,c])=>[ref,acc,d?money(d):'',c?money(c):'']),['Total','',money(s.debit),money(s.credit)]])+'</article>'
+ }
+ $('view').innerHTML=view
+}
+function go(){if(innerWidth<801)$('detail')?.scrollIntoView({block:'start'})}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return
+ const g=issues[active]
+ if(b.dataset.action){
+  const k=b.dataset.action
+  if(actions.has(k)){actions.delete(k);log(k,'Undo · '+actionNames[k])}
+  else{actions.add(k);log(k,actionNames[k])}
+ }else if(b.id==='sign'&&state(calc()).ready&&!signed){log('Close','Simulated sign-off');signed=true}
+ else if(b.dataset.run!==undefined)scenario=+b.dataset.run
+ else if(b.dataset.tab!==undefined){tab=+b.dataset.tab;draw();$('main').scrollIntoView();return}
+ else if(b.dataset.issue!==undefined){tab=0;active=+b.dataset.issue;draw();go();return}
+ else if(b.id==='reset'){log('Case','Reset all decisions');actions.clear();decisions.clear();scenario=active=0;tab=6}
+ else if(b.id==='undo'){log(g.ref,'Undo · '+decisions.get(g.ref));decisions.delete(g.ref)}
+ else if(b.id==='accept'||b.id==='hold'){
+  if(!g.valid)return
+  if(decisions.get(g.ref)!=='Accepted')log(g.ref,b.id==='accept'?'Accepted':'Flagged')
+  decisions.set(g.ref,b.id==='accept'?'Accepted':'Flagged')
+  const next=issues.findIndex(q=>!decisions.has(q.ref))
+  if(next>=0)active=next
+  else if(calc().done)tab=3
+  else active=issues.findIndex(q=>decisions.get(q.ref)!=='Accepted')
+  draw();if(tab===0)go();else $('totals').scrollIntoView();return
+ }else return
+ draw()
+})
+$('csv').onclick=()=>{
+ const a=calc(),s=state(a),rows=[['Cash Close','2026-11-30','USD',signed?'Simulated sign-off':s.ready?'Ready':'Open'],['Opening',opening/100],['Bank closing',a.b/100],['Ledger closing',a.l/100],['Adjusted bank',a.ab/100],['Adjusted books',a.al/100],['Remaining difference',Math.abs(a.ab-a.al)/100],[],['Reference','Item','Review','Side','Accepted adjustment','Evidence'],...issues.map(q=>[q.ref,q.ev[0],decisions.get(q.ref)||'Pending',q.books?'Books':'Bank',decisions.get(q.ref)==='Accepted'?q.change/100:'',q.ev[1]]),[],['Proposed entries','Account','Debit','Credit'],...s.journal.map(([r,n,d,c])=>[r,n,d/100,c/100]),['Total','',s.debit/100,s.credit/100],[],['Source','Day','Ref','Description','Cash'],...[bank,ledger].flatMap((rs,i)=>rs.map(([day,ref,n,v])=>[i?'Ledger':'Bank',day,ref,n,v/100]))]
+ rows.push([],['Check','Status'],...s.checks.map(r=>[r[0],r[1]?'Complete':'Open']),[],['Payment','Vendor','Invoice','Amount','Priority','Decision'],...queue.map(x=>[x.id,x.vendor,x.invoice,x.amount/100,x.score,!x.score?'No alert':actions.has(x.id)?x.prior?'Blocked':'Held':'Open']),[],['Side','GL','Detail','Gap'],...s.subs.map(x=>[x.side,x.gl/100,x.total/100,x.gap/100]),[],['Account','Invoice','Party','Due','Aging','Open','Supported'],...s.subs.flatMap(y=>y.part.map(x=>[x.side,x.id,x.party,x.due,x.age,x.balance/100,x.supported/100])),[],['Central time','Reference','Action'],...logs)
+ const url=URL.createObjectURL(new Blob([rows.map(row=>row.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}))
+ const aLink=document.createElement('a');aLink.href=url;aLink.download='Reconciliation-Nov2026.csv';aLink.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+draw()
+</script></html>
