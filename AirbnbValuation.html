@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Airbnb · Valuation studio | Shubhanggam Parajuli</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f5;color:#271c35;font:15px/1.55 system-ui;font-variant-numeric:tabular-nums}main{width:min(1180px,94%);margin:auto}header,.row,nav,.choices,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:21px 0;border-bottom:1px solid #ded9da}small,header,footer{font:650 11px/1.5 system-ui;letter-spacing:1.25px;text-transform:uppercase}header b{letter-spacing:0;font-size:17px;text-transform:none}a{color:#a82b48}h1,h2,h3,p{margin:0 0 12px}h1,h2{font:normal 32px/1.08 Georgia;letter-spacing:-.04em}h1{font-size:clamp(40px,5vw,68px);margin:26px 0 10px}h1 i{color:#c3354e}h3{font-size:17px}p{max-width:780px}button,input{font:inherit;color:inherit;cursor:pointer}button{background:white;border:1px solid #ded9da;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:600}button:hover{border-color:#cf465a}button[aria-pressed=true],#save{background:#31203f;color:white}nav{justify-content:flex-start;margin:22px 0;gap:6px}nav button{background:transparent;border-color:transparent}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;align-items:start}article,aside,.hero{border:1px solid #e4dfe0;border-radius:18px;padding:24px;background:white;min-width:0}article+article{margin-top:16px}.hero{background:#281b36;color:#fff8f1;border:none;padding:28px;margin-bottom:16px}.hero small,.hero p{color:#dfcfe4}.big{font:normal clamp(52px,6vw,78px)/1.2 Georgia;letter-spacing:-.055em}.hero strong{color:#ff9e96;font-size:25px}.choices{gap:4px;margin:12px 0}.choices button{padding:8px;font-size:13px;flex:1}label{display:block;margin:14px 0 0;font-size:13px;font-weight:550}label b{float:right;color:#b12846}input[type=range]{display:block;width:100%;margin:7px 0;accent-color:#bd3754}input[type=number]{width:96px;padding:5px;border-radius:6px;border:1px solid #b9b0bc}aside hr{border:0;border-top:1px solid #eee6e7;margin:20px 0}.note,details{font-size:13px;color:#63596b;margin:12px 0 0}summary{cursor:pointer;font-weight:bold}.chart{width:100%;display:block}.legend{display:flex;gap:18px;font-size:12px;margin-top:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:14px 0;border-top:1px solid #ffffff38}.stats b{display:block;font-size:22px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{padding:10px;text-align:right;border-bottom:1px solid #eee9ed}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}th{color:#584866;font-size:12px}tr:last-child td{font-weight:700}.band{display:flex;overflow:hidden;border-radius:6px;height:16px;margin:14px 0}.call{background:#fff0e9;padding:16px;border-left:3px solid #d8495c;margin:14px 0}.heat button{width:100%;padding:10px 4px;border-radius:6px;border:0}.heat td{padding:3px}footer{padding:22px 0;margin-top:24px;border-top:1px solid #ded9da;letter-spacing:.6px}
+@media(max-width:840px){.layout{display:flex;flex-direction:column}aside,#out{width:100%}aside{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}aside>*:not(label){grid-column:1/-1}aside hr{display:none}.hero,article,aside{padding:17px}nav{gap:3px}nav button{padding:8px;font-size:13px}.stats b{font-size:17px}.stats small{letter-spacing:0;font-size:10px}label{font-size:12px}.big{font-size:46px}.hero strong{font-size:19px}.hero .row{gap:6px}.legend{margin:12px 0}header{font-size:10px}h2{font-size:26px}#work{order:-1}}
+#toggle{display:none}@media(max-width:840px){#toggle{display:block;width:100%;margin-bottom:12px}aside:not(.open){display:none}h1{font-size:36px;margin-top:16px}nav{margin:12px 0}aside label{display:flex;flex-direction:column;justify-content:flex-end}}
+</style>
+<main><header><b>Work by Subu　 /　 Equity research</b><span>NASDAQ · ABNB　 /　 FY2025 case</span></header>
+<h1>Airbnb, <i>from bookings to value.</i></h1>
+<p>What would faster booking growth be worth? Change a single assumption or compare three five-year scenarios.</p>
+<nav id="nav"></nav>
+<button id="toggle" aria-expanded="false">Adjust assumptions & export ↓</button><div class="layout"><aside><div class="row"><small id="scenario">Base case</small><button id="reset">Reset</button></div><div class="choices" id="choices"></div><div id="inputs" style="display:contents"></div><p class="note">Rates are illustrative. Volume and spend compound annually. Capture and margin move gradually to 2030 targets.</p><button id="save">Export model ↓</button></aside>
+<div id="out"></div></div>
+<footer><span>Shubhanggam Parajuli · Independent educational model</span><a href="https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/abnb-20251231.htm">FY2025 10-K ↗</a><a href="index.html#valuation">Portfolio ↗</a></footer></main>
+<script>
+const actual=[{"fy":2024,"units":492,"gbv":81784,"revenue":11102,"cost":1878,"support":1282,"product":2056,"marketing":2148,"admin":1185,"ebit":2553,"cfo":4518,"capex":34,"sbc":1407,"per_unit":166.227642276422756,"capture":0.135747823535166,"margin":0.22995856602414,"reported_fcf":4484,"residual":0},{"fy":2025,"units":533,"gbv":91273,"revenue":12241,"cost":2086,"support":1327,"product":2354,"marketing":2588,"admin":1342,"ebit":2544,"cfo":4646,"capex":33,"sbc":1592,"per_unit":171.243902439024396,"capture":0.134114141093204,"margin":0.207826157993628,"reported_fcf":4613,"residual":0}],cases={"Downside": [3, 0, 13, 18, 11, 2, 21, 1], "Base": [7, 2, 13.4, 24, 9, 2.5, 21, 1], "Upside": [10, 3, 13.8, 28, 8, 3, 21, 1]};
+const $=id=>document.getElementById(id),last=actual[1],fmt=(v,d=1)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),usd=n=>'$'+fmt(n,2),pct=n=>fmt(n*100,2)+'%',bn=n=>'$'+fmt(n/1000,2)+'B'
+let x=[...cases.Base],page=0,target=100
+const labels=['Unit growth','GBV per unit growth','2030 revenue / GBV','2030 EBIT margin','Discount rate · WACC','Perpetual growth','Tax rate','Net reinvestment / sales']
+const ranges=[[-5,16],[-4,8],[11,16],[14,34],[6,14],[0,4],[15,30],[0,5]]
+function model(y){
+ const [v,p,c,m,w,g,t,r]=y.map(k=>k/100),rows=[]
+ for(let i=1;i<=5;i++){
+ const units=533*(1+v)**i,price=last.per_unit*(1+p)**i,gbv=units*price,capture=last.capture+(c-last.capture)*i/5,margin=last.margin+(m-last.margin)*i/5,rev=gbv*capture,ebit=rev*margin,nopat=ebit*(1-t),reinv=rev*r,fcff=nopat-reinv,pv=fcff/(1+w)**i
+ rows.push([2025+i,units,price,gbv,capture,rev,margin,ebit,nopat,reinv,fcff,pv])
+ }
+ const explicit=rows.reduce((a,b)=>a+b[11],0),tv=rows[4][10]*(1+g)/(w-g),tail=tv/(1+w)**5,ev=explicit+tail,equity=ev+9015
+ return {rows,explicit,tv,tail,ev,equity,value:equity/602}
+}
+function vary(i,k,y=x){let z=[...y];z[i]=k;return model(z).value}
+const table=(h,rows,cl='')=>'<div class="scroll"><table class="'+cl+'"><thead><tr>'+h.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+function chart(a){
+ const rev=[last.revenue,...a.rows.map(r=>r[5])],profits=[last.ebit,...a.rows.map(r=>r[7])],max=Math.max(...rev)*1.18
+ return '<div class="legend"><span style="color:#ffa193">● Revenue</span><span style="color:#7dddd0">● Operating profit</span><span>USD billions</span></div><svg class="chart" role="img" aria-label="Revenue and operating income from 2025 to 2030" viewBox="0 0 560 193">'+rev.map((v,i)=>{
+ let h=v/max*155,e=profits[i]/max*155
+ return `<g transform="translate(${47+i*93} 0)" text-anchor="middle" fill="white" font-size="15"><rect x="-28" y="${160-h}" width="34" height="${h}" rx="4" fill="#ff968b"/><rect x="10" y="${160-e}" width="18" height="${e}" rx="3" fill="#7dddd0"/><text y="${152-h}" x="-11">${fmt(v/1000)}</text><text y="184">${2025+i}${i?'E':'A'}</text></g>`
+ }).join('')+'</svg>'
+}
+const heads=['Year','Units M','GBV / unit','GBV','Capture','Revenue','Margin','EBIT','NOPAT','Net reinvestment','FCFF','PV of FCFF']
+function reverse(){
+ let l=-20,h=40
+ if(target<vary(0,l)||target>vary(0,h))return 'Outside the −20% to 40% search range'
+ for(let i=0;i<60;i++){let m=(l+h)/2;if(vary(0,m)<target)l=m;else h=m}
+ return fmt((l+h)/2,2)+'% annual unit growth'
+}
+function render(){
+ const a=model(x),end=a.rows[4],d=vary(0,x[0]+1)-a.value
+ const name=Object.keys(cases).find(k=>cases[k].every((n,i)=>n===x[i]))||'Custom'
+ $('scenario').textContent=name+' case'
+ $('choices').innerHTML=Object.keys(cases).map(k=>`<button data-case="${k}" aria-pressed="${name===k}">${k}</button>`).join('')
+ $('nav').innerHTML=['Overview','Financials','Forecast','DCF bridge','Sensitivity','Sources'].map((k,i)=>`<button data-page="${i}" aria-pressed="${page===i}">${k}</button>`).join('')
+ x.forEach((v,i)=>{$('x'+i).value=v;$('n'+i).textContent=fmt(v)+'%'})
+ let view=''
+ if(page===0)view=`<section class="hero"><small>${name} · Dec 31, 2025 · modeled value</small><div class="row"><div class="big">${usd(a.value)}</div><div><strong>+${usd(d)} / share</strong><br>if unit growth rises 1 point</div></div>
+ ${chart(a)}<div class="stats"><div><small>2030 GBV</small><b>${bn(end[3])}</b></div><div><small>2030 FCFF</small><b>${bn(end[10])}</b></div><div><small>Terminal / EV</small><b>${fmt(100*a.tail/a.ev)}%</b></div></div><p class="note">A = reported · E = illustrative forecast · Basic shares · Historical case, no live share price.</p></section>
+ <article><h2>What drives the result?</h2><p>At ${fmt(x[0])}% annual unit growth, volume reaches ${fmt(end[1])} million nights and seats in 2030. Increasing WACC by one percentage point cuts modeled value by ${usd(a.value-vary(4,x[4]+1))} per share.</p>
+ ${table(['Preset','Unit growth','2030 margin','WACC','Per share'],Object.entries(cases).map(([k,z])=>[k,z[0]+'%',z[3]+'%',z[4]+'%',usd(model(z).value)]))}
+ <p class="note">Presets change multiple assumptions. To isolate one driver, adjust a single slider.</p></article>`
+ if(page===1)view='<article><small>Reported results · USD millions</small><h2>Revenue rose. Profit barely moved.</h2><p>Airbnb generated $1,139m more revenue in 2025. Costs rose $1,148m, including $440m more marketing and $298m more product development.</p>'+table(['Metric','2024','2025','Change'],Object.keys(actual[0]).filter(k=>!['fy','residual'].includes(k)).map(k=>{let [b,c]=actual.map(r=>r[k]);let f=['margin','capture'].includes(k)?pct:n=>fmt(n,2);return [({units:'Nights & seats (M)',per_unit:'GBV per unit ($)',capture:'Revenue / GBV',margin:'EBIT margin',sbc:'Stock compensation',reported_fcf:'Reported FCF',cost:'Cost of revenue',admin:'General & admin'})[k]||k.toUpperCase(),f(b),f(c),['margin','capture'].includes(k)?fmt((c-b)*100,2)+' pp':pct(c/b-1)]}))+'<div class="call">Operating cash flow of $4,646m less $33m in capital spending equals $4,613m in reported free cash flow. The forecast instead starts from operating profit to isolate operations and retain stock compensation as an expense.</div></article>'
+ if(page===2)view='<article><small>2026–2030 · USD millions except per unit</small><h2>Follow a booking into cash flow</h2><p>Units × spend per unit gives gross booking value. Multiply by the revenue capture ratio, then by the operating margin to get EBIT.</p>'+table(['Measure',...a.rows.map(r=>r[0]+'E')],heads.slice(1).map((h,j)=>[h,...a.rows.map(r=>[4,6].includes(j+1)?pct(r[j+1]):fmt(r[j+1],2))]))+'<div class="call">NOPAT is operating profit after normalized taxes. Subtract net reinvestment to get free cash flow to the firm (FCFF). Discount each annual flow back to year-end 2025.</div></article>'
+ if(page===3)view=`<article><small>Enterprise to equity · USD millions</small><h2>What belongs to shareholders?</h2><div class="band"><div style="background:#be3651;width:${100*a.explicit/a.ev}%"></div><div style="flex:1;background:#362447"></div></div><p>Five years of cash flows (red) account for ${pct(a.explicit/a.ev)} of enterprise value. The rest comes from the terminal period.</p>
+ ${table(['Bridge','USD M'],[['PV of 2026–30 FCFF',fmt(a.explicit)],['PV of terminal value',fmt(a.tail)],['Enterprise value',fmt(a.ev)],['Cash and equivalents','6,560'],['Short-term investments','4,454'],['Less current debt','(1,999)'],['Equity value',fmt(a.equity)],['Year-end basic shares (M)','602'],['Value per share',usd(a.value)]])}
+ <div class="call">2030 FCFF × (1 + perpetual growth) ÷ (WACC − perpetual growth) = ${bn(a.tv)} at year-end 2030. Discount five years to get ${bn(a.tail)} at year-end 2025.</div><p>Customer assets and matching obligations of $6,959m are excluded. Using all corporate liquidity as excess and ignoring option dilution may overstate value.</p></article>`
+ if(page===4){
+ let gs=[1.5,2,2.5,3,3.5],ws=[7,8,9,10,11]
+ view=`<article><small>Reverse DCF</small><h2>What would the price require?</h2><label>Hypothetical price per share　$ <input id="target" type="number" min="1" value="${target}"></label><div class="call" id="answer" aria-live="polite">${reverse()}</div><p>Only unit growth changes in this calculation. All other assumptions stay fixed.</p></article><article><h2>Discount rate vs. growth</h2><p>Rows show WACC. Columns show perpetual growth. Select a cell to apply both rates.</p>${table(['WACC',...gs.map(g=>g+'%')],ws.map((w,i)=>[w+'%',...gs.map((g,j)=>`<button data-grid="${w},${g}" style="background:hsl(164 45% ${80+(i-j)*4}%);color:#142e30;${x[4]===w&&x[5]===g?'outline:2px solid #aa2549;outline-offset:-2px':''}">${usd(vary(5,g,x.map((n,k)=>k===4?w:n)))}</button>`)]),'heat')}
+ <h3>Impact of a one-point increase</h3>${table(['Variable','Change per share'],x.map((v,i)=>[labels[i],vary(i,v+1)-a.value]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).map(([l,n])=>[l,(n>0?'+':'−')+usd(Math.abs(n))]))}<p class="note">Each test changes one percentage point independently, including beyond slider limits.</p></article>`
+ }
+ if(page===5)view=`<article><small>Research notes · Shubhanggam Parajuli</small><h2>Sources and judgment</h2><a href="https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/abnb-20251231.htm">Airbnb 2025 annual filing ↗</a><p>Filed February 12, 2026. This retrospective case uses the December 31, 2025 balance sheet and omits subsequent results. Item 7 provides booking metrics and reported FCF. Item 8 supplies the statements of operations, cash flows and balance sheets.</p>
+ <h3>Operating assumptions</h3><p>FY2025 units grew 8.3%. Base growth slows to 7% with 2% annual spend growth. The 13.4% capture target approximates FY2025. Booking and check-in dates differ, so revenue divided by GBV only approximates monetization. The base margin assumes a rebound from 20.8% to 24%, above FY2024’s 23%.</p>
+ <h3>Model risk</h3><p>WACC and growth are hypothetical. The 21% tax rate is normalized. Reinvestment bundles net capex and operating working capital. At 1% of revenue, the base case implies a demanding 47.4% incremental return in perpetuity. Test higher reinvestment. The model excludes discrete tax assets and uses 426m Class A plus 176m Class B shares. Stock compensation stays in operating expenses.</p><p>Educational illustration only. No live quote, management guidance or investment recommendation.</p></article>`
+ $('out').innerHTML=view
+ if(page===4)$('target').oninput=e=>{target=Number(e.target.value);$('answer').textContent=target>0?reverse():'Enter a positive price'}
+}
+$('inputs').innerHTML=labels.map((l,i)=>`<label><b id="n${i}"></b>${l}<input type="range" id="x${i}" min="${ranges[i][0]}" max="${ranges[i][1]}" step="0.1"></label>`).join('')
+x.forEach((_,i)=>$('x'+i).oninput=e=>{x[i]=Number(e.target.value);render()})
+$('toggle').onclick=()=>{
+ const open=document.querySelector('aside').classList.toggle('open')
+ $('toggle').setAttribute('aria-expanded',open)
+ $('toggle').textContent=open?'Hide assumptions ↑':'Adjust assumptions & export ↓'
+}
+document.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ if(b.dataset.case)x=[...cases[b.dataset.case]]
+ else if(b.id==='reset'){x=[...cases.Base];target=100}
+ else if(b.dataset.page!==undefined)page=+b.dataset.page
+ else if(b.dataset.grid)[x[4],x[5]]=b.dataset.grid.split(',').map(Number)
+ else return
+ render()
+}
+$('save').onclick=()=>{
+ const a=model(x),csv=[['ABNB','Historical DCF as of 2025-12-31','USD millions except per unit and share'],['Source','https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/abnb-20251231.htm'],[],Object.keys(last),...actual.map(Object.values),[],['Inputs','Percentage points'],...labels.map((l,i)=>[l,x[i]]),[],['Capture and margin expressed as decimals'],heads,...a.rows,[],['Explicit PV',a.explicit],['Terminal PV',a.tail],['EV',a.ev],['Net cash',9015],['Equity',a.equity],['Shares M',602],['Per share',a.value],['Hypothetical price',target],['Reverse DCF',target>0?reverse():'Invalid price']]
+ const url=URL.createObjectURL(new Blob([csv.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'})),link=document.createElement('a');link.href=url;link.download='ABNB-scenario.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+render()
+</script></html>
