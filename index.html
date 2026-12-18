@@ -95,9 +95,16 @@ footer{flex-wrap:wrap;gap:18px}
 #infusioniq small{font-size:.85rem;letter-spacing:.09em;color:#79f8c4;font-weight:bold;line-height:1.6}
 #infusioniq .cta{color:#06185c;text-decoration:none;margin:4px 0 16px;font-size:1.05rem}
 #infusioniq .tools{font-size:.95rem;color:#d3ecff;margin:0}
+.portfolio-home{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:24px;background:#fffdf8;color:inherit;font:600 14px/1 system-ui;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:nowrap}
+.portfolio-home:hover,.portfolio-home:focus-visible{text-decoration:underline;text-underline-offset:3px}
+@media print{.portfolio-home{display:none}}
+#return-home{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));right:4%;z-index:30;box-shadow:0 3px 12px #06185c22}
+#return-home[hidden]{display:none}
+footer{padding-bottom:90px}
 </style>
 <header id="top"><a class="logo" href="#top">HireSubu</a>
 <nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#accounting">Accounting</a><a href="#skills">Skills</a><button id="resume">Résumé</button></nav></header>
+<a class="portfolio-home" id="return-home" href="#top" hidden>↑ Home</a>
 <main>
 <div class="gallery">
 <div>
@@ -183,8 +190,16 @@ footer{flex-wrap:wrap;gap:18px}
 <section class="split" id="ai-lab"><h2>AI Lab</h2><div class="story"><p><b>Organizing a job search</b></p><p>I set up four scheduled tasks to find openings, prepare outreach drafts, flag conversations that need follow-up and review the day’s progress. I review the drafts before sending them.</p></div></section>
 </main>
 <footer>Shubhanggam Parajuli <a href="https://github.com/SubuParajuli">GitHub</a> <a href="#top">Back to top</a></footer>
-<dialog aria-labelledby="name"><h2 id="name">Shubhanggam Parajuli</h2><p>Augustana College · B.A. in Data Analytics and Accounting, December 2026</p><p><b>H&amp;R Block</b><br>Tax Intern · 2025–2026</p><p><b>Dana-Farber Cancer Institute</b><br>Healthcare Data Analytics Intern · 2025</p><p><b>Active International Import Export</b><br>Audit Intern · 2024</p><form method="dialog"><button class="cta">Close</button></form></dialog>
+<dialog aria-labelledby="name"><h2 id="name">Shubhanggam Parajuli</h2><p>Augustana College · B.A. in Data Analytics and Accounting, December 2026</p><p><b>H&amp;R Block</b><br>Tax Intern · 2025–2026</p><p><b>Dana-Farber Cancer Institute</b><br>Healthcare Data Analytics Intern · 2025</p><p><b>Active International Import Export</b><br>Audit Intern · 2024</p><form method="dialog"><button class="cta">Close</button> <a class="portfolio-home" href="#top" onclick="this.closest('dialog').close()">↑ Home</a></form></dialog>
 <script>
+const homeLink = document.getElementById('return-home');
+const masthead = document.getElementById('top');
+function updateHomeLink() {
+  homeLink.hidden = window.scrollY < masthead.offsetHeight;
+}
+window.addEventListener('scroll', updateHomeLink, {passive:true});
+window.addEventListener('resize', updateHomeLink);
+updateHomeLink();
 const planner = document.querySelector('#planner');
 function updateCapacity() {
   const visits = Number(planner.elements.visits.value);
